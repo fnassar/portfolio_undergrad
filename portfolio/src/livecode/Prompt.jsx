@@ -46,6 +46,8 @@ export default function Prompt({ onEdit }) {
           autoComplete="off"
           autoCapitalize="off"
           enterKeyHint="go"
+          // Start loading the editor as soon as someone might type edit().
+          onFocus={() => import("./Editor.jsx")}
         />
       </label>
       <output aria-live="polite" className={result.error ? styles.error : styles.result}>

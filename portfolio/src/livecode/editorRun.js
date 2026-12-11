@@ -13,7 +13,9 @@ export function codeToRun(text, cursor, mode) {
     while (start > 0 && lines[start - 1].trim()) start -= 1;
     while (end < lines.length - 1 && lines[end + 1].trim()) end += 1;
   }
-  const context = lines.filter((line, index) => (index < start || index > end) && declaration.test(line));
+  const context = lines.filter(
+    (line, index) => (index < start || index > end) && declaration.test(line),
+  );
   return [...context, ...lines.slice(start, end + 1)].join("\n");
 }
 
@@ -42,7 +44,10 @@ export function matchKey(event) {
   if (key === "Enter" && ctrl) return "line";
   if (key === "Enter" && altKey) return "block";
   if (code === "KeyH" && ctrl && shiftKey) return "hide";
-  if (code === "KeyF" && ((ctrl && altKey) || (shiftKey && altKey) || (ctrl && shiftKey))) {
+  if (
+    code === "KeyF" &&
+    ((ctrl && altKey) || (shiftKey && altKey) || (ctrl && shiftKey))
+  ) {
     return "format";
   }
   return null;

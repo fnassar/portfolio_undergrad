@@ -53,7 +53,8 @@
     "comment": "تعليق السطر",
     "search": "بحث",
     "tabHint": "زر Tab يضيف مسافة بادئة. اضغط Esc للرجوع، أو ⁦Ctrl + M⁩ (⁦Shift + Option + M⁩ على Mac) ليتنقل Tab بين العناصر.",
-    "formatError": "لا يمكن التنسيق الآن، في الكود خطأ في الصياغة"
+    "formatError": "لا يمكن التنسيق الآن، في الكود خطأ في الصياغة",
+    "formatButton": "تنسيق"
   },
   "projects": {
     "title": "الأعمال",

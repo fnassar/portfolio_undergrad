@@ -12,8 +12,10 @@ const errorLabel = ui("editor.error");
 const label = ui("editor.label");
 const tabHint = ui("editor.tabHint");
 
-function status(error, hidden, ran) {
-  if (error) return { en: `${errorLabel.en}: ${error}`, ar: `${errorLabel.ar}: ${error}` };
+function status(error, formatFailed, hidden, ran) {
+  if (error)
+    return { en: `${errorLabel.en}: ${error}`, ar: `${errorLabel.ar}: ${error}` };
+  if (formatFailed) return ui("editor.formatError");
   if (hidden) return ui("editor.hidden");
   return ran ? ui("editor.running") : null;
 }
@@ -25,8 +27,8 @@ export default function Editor({ draft, onDraft, onRun, error, onBack }) {
   const viewRef = useRef(null);
   const [hidden, setHidden] = useState(false);
   const [ran, setRan] = useState(false);
-  const [formatError, setFormatError] = useState(null);
-  const message = status(error ?? formatError, hidden, ran);
+  const [formatFailed, setFormatFailed] = useState(false);
+  const message = status(error, formatFailed, hidden, ran);
 
   const run = (mode) => {
     const cursor = viewRef.current?.state.selection.main.head ?? 0;
@@ -37,9 +39,9 @@ export default function Editor({ draft, onDraft, onRun, error, onBack }) {
   const format = async () => {
     try {
       onDraft(await formatCode(draft));
-      setFormatError(null);
+      setFormatFailed(false);
     } catch {
-      setFormatError(ui("editor.formatError").en);
+      setFormatFailed(true);
     }
   };
 
@@ -65,7 +67,10 @@ export default function Editor({ draft, onDraft, onRun, error, onBack }) {
         <EditorKeys />
       </header>
       <p id="editor-hint" className="visually-hidden">
-        {tabHint.en} <span lang="ar" dir="rtl">{tabHint.ar}</span>
+        {tabHint.en}{" "}
+        <span lang="ar" dir="rtl">
+          {tabHint.ar}
+        </span>
       </p>
       <CodeEditor
         value={draft}
@@ -79,7 +84,10 @@ export default function Editor({ draft, onDraft, onRun, error, onBack }) {
         <button type="button" className={styles.button} onClick={onBack}>
           <Bi text={ui("editor.back")} />
         </button>
-        <output aria-live="polite" className={error ? styles.error : styles.status}>
+        <output
+          aria-live="polite"
+          className={error || formatFailed ? styles.error : styles.status}
+        >
           {message ? <Bi text={message} /> : null}
         </output>
         <button
@@ -95,7 +103,11 @@ export default function Editor({ draft, onDraft, onRun, error, onBack }) {
         <button type="button" className={styles.button} onClick={format}>
           <Bi text={ui("editor.formatButton")} />
         </button>
-        <button type="button" className={`${styles.button} ${styles.primary}`} onClick={() => run("all")}>
+        <button
+          type="button"
+          className={`${styles.button} ${styles.primary}`}
+          onClick={() => run("all")}
+        >
           <Bi text={ui("editor.run")} />
         </button>
       </footer>

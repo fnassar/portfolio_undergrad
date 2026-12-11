@@ -4,8 +4,8 @@
   overflow: hidden;
   margin: 0;
   /* Lines up with the page's content column. */
-  padding: calc(var(--nav-height) + var(--space-m)) calc((100% - var(--content-width)) / 2)
-    var(--space-m);
+  padding: calc(var(--nav-height) + var(--space-m))
+    calc((100% - var(--content-width)) / 2) var(--space-m);
   font-family: var(--font-code);
   font-size: var(--step-0);
   line-height: 1.7;

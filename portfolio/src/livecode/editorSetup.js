@@ -20,7 +20,11 @@ const theme = EditorView.theme(
       textShadow: "0 0 0.75rem var(--bg), 0 0 0.25rem var(--bg)",
     },
     ".cm-cursor, .cm-dropCursor": { borderLeft: "0.125rem solid var(--accent)" },
-    ".cm-gutters": { backgroundColor: "transparent", color: "var(--fg-muted)", border: "none" },
+    ".cm-gutters": {
+      backgroundColor: "transparent",
+      color: "var(--fg-muted)",
+      border: "none",
+    },
     ".cm-activeLine": { backgroundColor: "var(--code-active-line)" },
     ".cm-activeLineGutter": { backgroundColor: "transparent", color: "var(--fg)" },
     "&.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground, .cm-selectionBackground, .cm-content ::selection":
@@ -35,8 +39,15 @@ const theme = EditorView.theme(
     ".cm-panels-bottom": { borderTop: "1px solid var(--line)" },
     ".cm-panel input, .cm-panel button": { font: "inherit", color: "var(--fg)" },
     ".cm-textfield": { backgroundColor: "var(--bg)", border: "1px solid var(--line)" },
-    ".cm-button": { backgroundImage: "none", backgroundColor: "var(--bg)", border: "1px solid var(--line)" },
-    ".cm-tooltip": { backgroundColor: "var(--bg-raised)", border: "1px solid var(--line)" },
+    ".cm-button": {
+      backgroundImage: "none",
+      backgroundColor: "var(--bg)",
+      border: "1px solid var(--line)",
+    },
+    ".cm-tooltip": {
+      backgroundColor: "var(--bg-raised)",
+      border: "1px solid var(--line)",
+    },
     ".cm-tooltip-autocomplete > ul > li[aria-selected]": {
       backgroundColor: "var(--accent-faint)",
       color: "var(--fg)",
@@ -55,12 +66,14 @@ const highlight = HighlightStyle.define([
 // Autocomplete knows Hydra's functions, with their inputs and defaults as the hint.
 const hydraCompletions = javascriptLanguage.data.of({
   autocomplete: completeFromList(
-    [...glslFunctions(), { name: "palette", inputs: [] }].map(({ name, type, inputs }) => ({
-      label: name,
-      type: "function",
-      detail: `(${inputs.map((input) => `${input.name} = ${input.default}`).join(", ")})`,
-      info: type,
-    })),
+    [...glslFunctions(), { name: "palette", inputs: [] }].map(
+      ({ name, type, inputs }) => ({
+        label: name,
+        type: "function",
+        detail: `(${inputs.map((input) => `${input.name} = ${input.default}`).join(", ")})`,
+        info: type,
+      }),
+    ),
   ),
 });
 

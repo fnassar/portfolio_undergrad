@@ -92,33 +92,25 @@
 }
 
 .code {
-  width: 100%;
   min-height: 0;
-  padding: var(--space-s);
+  overflow: hidden;
   border: 1px solid var(--line-faint);
   border-radius: var(--radius);
-  background: transparent;
-  color: var(--fg);
-  caret-color: var(--accent);
-  font-family: var(--font-code);
   font-size: var(--step-0);
-  line-height: 1.7;
-  white-space: pre;
-  text-shadow: 0 0 0.75rem var(--bg), 0 0 0.25rem var(--bg);
-  resize: none;
-  tab-size: 2;
 }
 
-.code:focus-visible {
-  outline: none;
+.code:focus-within {
   border-color: var(--accent);
 }
 
 /* Ctrl + Shift + H: only the visuals (and the caret) are left. */
 .hidden {
   border-color: transparent;
-  color: transparent;
-  text-shadow: none;
+}
+
+.hidden :global(.cm-content),
+.hidden :global(.cm-gutters) {
+  visibility: hidden;
 }
 
 .bottom {

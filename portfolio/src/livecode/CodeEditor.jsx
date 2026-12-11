@@ -5,7 +5,14 @@ import styles from "./Editor.module.css";
 
 // A CodeMirror editor for `value`. `viewRef` receives the EditorView so the screen's commands can read
 // the cursor and replace the text. Text set from outside (Reset, Format) is synced in.
-export default function CodeEditor({ value, onChange, viewRef, label, describedBy, hidden }) {
+export default function CodeEditor({
+  value,
+  onChange,
+  viewRef,
+  label,
+  describedBy,
+  hidden,
+}) {
   const hostRef = useRef(null);
   const changeRef = useRef(onChange);
 
@@ -41,5 +48,10 @@ export default function CodeEditor({ value, onChange, viewRef, label, describedB
     }
   }, [value, viewRef]);
 
-  return <div ref={hostRef} className={hidden ? `${styles.code} ${styles.hidden}` : styles.code} />;
+  return (
+    <div
+      ref={hostRef}
+      className={hidden ? `${styles.code} ${styles.hidden}` : styles.code}
+    />
+  );
 }

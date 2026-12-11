@@ -1,11 +1,10 @@
 import { MotionConfig } from "motion/react";
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import ScreenTransition from "./animations/ScreenTransition.jsx";
 import SiteVisuals from "./animations/SiteVisuals.jsx";
 import Bi from "./components/Bi.jsx";
 import Nav from "./components/Nav.jsx";
 import { ui } from "./i18n/ui.js";
-import Editor from "./livecode/Editor.jsx";
 import editorStyles from "./livecode/Editor.module.css";
 import { heroPatch } from "./livecode/heroPatch.js";
 import About from "./sections/about/About.jsx";
@@ -15,6 +14,8 @@ import Hero from "./sections/hero/Hero.jsx";
 import ProjectsSection from "./sections/projects/ProjectsSection.jsx";
 import styles from "./App.module.css";
 
+// The code editor (CodeMirror, and Prettier on demand) loads only when someone opens it.
+const Editor = lazy(() => import("./livecode/Editor.jsx"));
 const editorTitle = ui("editor.title");
 
 export default function App() {
@@ -46,13 +47,15 @@ export default function App() {
         className={editorStyles.screen}
         onClose={() => setEditing(false)}
       >
-        <Editor
-          draft={draft}
-          onDraft={setDraft}
-          onRun={(run, source) => setLive({ run, source })}
-          error={error}
-          onBack={() => setEditing(false)}
-        />
+        <Suspense fallback={null}>
+          <Editor
+            draft={draft}
+            onDraft={setDraft}
+            onRun={(run, source) => setLive({ run, source })}
+            error={error}
+            onBack={() => setEditing(false)}
+          />
+        </Suspense>
       </ScreenTransition>
     </MotionConfig>
   );
