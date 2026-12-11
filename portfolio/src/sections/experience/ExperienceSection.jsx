@@ -32,7 +32,6 @@ export default function ExperienceSection() {
       {openItem ? (
         <Modal
           label={pick(openItem.org)}
-          color={openItem.color}
           onClose={() => setOpenId(null)}
         >
           <ExperienceDetail item={openItem} />

@@ -1,6 +1,6 @@
 .map {
   position: relative;
-  min-height: 420px;
+  min-height: 26.25rem;
 }
 
 .nodes {
@@ -8,7 +8,7 @@
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
-  height: 420px;
+  height: 26.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -25,10 +25,10 @@
   align-self: end;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
   .nodes {
     grid-auto-flow: row;
-    gap: 32px;
+    gap: var(--space-l);
     height: auto;
   }
 

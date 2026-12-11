@@ -1,7 +1,7 @@
 .header {
   display: grid;
-  gap: 12px;
-  margin-bottom: 40px;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-l);
 }
 
 .kicker {
@@ -10,7 +10,7 @@
 }
 
 .title {
-  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-size: var(--step-3);
 }
 
 .team {
@@ -21,21 +21,21 @@
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-2xs);
 }
 
 .links {
-  margin-top: 8px;
+  margin-top: var(--space-2xs);
 }
 
 .image {
   width: 100%;
   border-radius: var(--radius);
-  margin-bottom: 24px;
+  margin-bottom: var(--space-m);
 }
 
 .summary {
-  font-size: 1.1rem;
+  font-size: var(--step-1);
 }
 
 .loading {

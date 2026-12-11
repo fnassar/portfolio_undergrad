@@ -6,7 +6,6 @@ export default function ProjectTabs({
   tabIds,
   active,
   onChange,
-  colors,
   targetRef,
   count,
 }) {
@@ -25,7 +24,6 @@ export default function ProjectTabs({
           <span className={styles.art}>
             <ShapeCluster
               set={id}
-              colors={colors[id]}
               targetRef={targetRef}
               active={id === active}
             />

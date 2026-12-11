@@ -1,13 +1,13 @@
 .tabs {
   display: grid;
-  gap: 8px;
+  gap: var(--space-2xs);
 }
 
 .tab {
   display: grid;
   justify-items: center;
-  gap: 8px;
-  padding: 12px;
+  gap: var(--space-2xs);
+  padding: var(--space-xs);
   border: 1px solid transparent;
   border-radius: var(--radius);
   background: none;
@@ -30,8 +30,8 @@
 
 .label {
   display: flex;
-  gap: 12px;
-  font-size: 1.2rem;
+  gap: var(--space-xs);
+  font-size: var(--step-1);
   font-weight: 500;
   color: var(--fg-muted);
 }
@@ -43,13 +43,13 @@
 .count {
   white-space: nowrap;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: var(--step--1);
   letter-spacing: var(--tracking);
   align-self: center;
-  color: var(--accent-2);
+  color: var(--accent);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
   .tabs {
     grid-template-columns: 1fr 1fr;
   }
@@ -57,21 +57,21 @@
   .tab {
     grid-template-columns: auto 1fr;
     align-items: center;
-    padding: 8px;
+    padding: var(--space-2xs);
   }
 
   .art,
   .tab[aria-selected="false"] .art {
-    width: 56px;
+    width: 3.5rem;
   }
 
   .tab[aria-selected="false"] .art {
-    width: 40px;
+    width: 2.5rem;
   }
 
   .label {
     flex-direction: column;
     gap: 0;
-    font-size: 1rem;
+    font-size: var(--step-0);
   }
 }

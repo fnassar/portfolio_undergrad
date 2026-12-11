@@ -12,7 +12,6 @@ export default function ExperienceNode({ item, index, onOpen }) {
         <Magnet>
           <button
             className={styles.node}
-            style={{ "--node-color": item.color }}
             data-type={item.type}
             onClick={onOpen}
           >

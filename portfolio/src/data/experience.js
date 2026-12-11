@@ -11,7 +11,6 @@ export const experience = [
     period: "Jun 2026 – Present",
     type: "projects",
     link: "https://www.san3atech.com/",
-    color: "#fbbf24",
     summary: {
       en: "Mentoring small groups through hands-on IoT activities.",
       ar: "إرشاد مجموعات صغيرة خلال أنشطة عملية في إنترنت الأشياء.",
@@ -34,7 +33,6 @@ export const experience = [
     role: { en: "Front End Engineer", ar: "مهندسة واجهات أمامية" },
     period: "Aug 2024 – Present",
     type: "projects",
-    color: "#60a5fa",
     link: "https://injaz-consulting.com/",
     summary: {
       en: "Building Angular Micro Frontend platforms for Tahakom (KSA): an intelligent dispatching system and an underground construction monitoring platform (RIPC).",
@@ -71,7 +69,6 @@ export const experience = [
     role: { en: "Student Researcher", ar: "باحثة طالبة" },
     period: "Sep 2023 – May 2024",
     type: "research",
-    color: "#8b7cf6",
     summary: {
       en: "Building a multi-task model for Arabic (CODA) spelling correction and dialect identification.",
       ar: "بناء نموذج متعدد المهام للتصحيح الإملائي للعربية (CODA) وتحديد اللهجات.",
@@ -98,7 +95,6 @@ export const experience = [
     role: { en: "Student Research Assistant", ar: "مساعدة بحث طلابية" },
     period: "Aug 2023 – Dec 2023",
     type: "assisted",
-    color: "#a3e635",
     summary: {
       en: "Physical computing projects, including setting up a Raspberry Pi for a communication robot.",
       ar: "أعمال في الحوسبة الفيزيائية، منها إعداد Raspberry Pi لروبوت تواصل.",
@@ -113,7 +109,6 @@ export const experience = [
     role: { en: "ML Summer Intern", ar: "متدرّبة صيفية في تعلّم الآلة" },
     period: "Jun 2023 – Jul 2023",
     type: "projects",
-    color: "#f472b6",
     summary: {
       en: "Built an Arabic named-entity recognition model reaching an 80% F1 score.",
       ar: "بنيت نموذجًا للتعرّف على الكيانات المسمّاة في العربية بدرجة F1 بلغت 80%.",
@@ -131,7 +126,6 @@ export const experience = [
     role: { en: "IT Summer Intern", ar: "متدرّبة صيفية في تقنية المعلومات" },
     period: "Jul 2022 – Aug 2022",
     type: "projects",
-    color: "#fb923c",
     summary: {
       en: "Windows systems administration: user accounts, groups, security policies and Active Directory.",
       ar: "إدارة أنظمة Windows: حسابات المستخدمين والمجموعات وسياسات الأمان وActive Directory.",
@@ -158,7 +152,6 @@ export const experience = [
     role: { en: "Lab Assistant", ar: "مساعدة مختبر" },
     period: "Jan 2022 – Dec 2023",
     type: "assisted",
-    color: "#2dd4bf",
     summary: {
       en: "Ran the Interactive Media lab and built tools for students and staff.",
       ar: "أدرت مختبر الوسائط التفاعلية وبنيت أدوات للطلاب والموظفين.",
@@ -182,7 +175,6 @@ export const experience = [
     role: { en: "Fabrication Assistant", ar: "مساعدة في التصنيع" },
     period: "Jan 2022 – Jun 2022",
     type: "assisted",
-    color: "#fda4af",
     summary: {
       en: "Helped build the physical structures for the Mandala and MICRO installations.",
       ar: "ساعدتُ في بناء الهياكل المادية لعملَي ماندالا وMICRO التركيبيين.",

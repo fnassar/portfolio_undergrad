@@ -1,21 +1,70 @@
+/* The only place colors live. Modules use these names, never raw values. */
 :root {
-  --bg: #0b0a1a;
-  --bg-raised: #15132b;
-  --fg: hsl(245 30% 92%);
-  --fg-muted: hsl(245 15% 68%);
-  --accent: hsl(245 70% 74%);
-  --accent-2: #ff7ab6;
-  --line: hsl(245 25% 28%);
+  --bg: #0f161a;
+  --bg-raised: #141d22;
+  --fg: #e5ecf0;
+  --fg-muted: #9ab0b9;
+  --accent: #b48ae6;
+  --line: #283840;
+
+  --accent-faint: color-mix(in srgb, var(--accent) 14%, var(--bg));
+  --line-faint: color-mix(in srgb, var(--line) 55%, var(--bg));
+  --line-axis: color-mix(in srgb, var(--accent) 38%, var(--bg));
+  --bg-glass: color-mix(in srgb, var(--bg) 82%, transparent);
+  --backdrop: color-mix(in srgb, var(--bg) 90%, transparent);
+  --code-bg: color-mix(in srgb, var(--bg) 70%, black);
 
   --font-body: "Alexandria", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --font-code: "JetBrains Mono", ui-monospace, monospace;
 
-  --radius: 14px;
-  --gutter: clamp(16px, 4vw, 48px);
-  --max-width: 80vw;
-  --nav-height: 64px;
-  --tracking: 0.12em;
+  /* Fluid type: 20rem → 90rem viewport, ratio ~1.2 → ~1.333. */
+  --step--2: clamp(0.69rem, 0.66rem + 0.18vw, 0.8rem);
+  --step--1: clamp(0.83rem, 0.79rem + 0.2vw, 0.94rem);
+  --step-0: clamp(1rem, 0.96rem + 0.22vw, 1.13rem);
+  --step-1: clamp(1.2rem, 1.12rem + 0.4vw, 1.5rem);
+  --step-2: clamp(1.44rem, 1.29rem + 0.73vw, 2rem);
+  --step-3: clamp(1.73rem, 1.48rem + 1.24vw, 2.66rem);
+  --step-4: clamp(2.07rem, 1.67rem + 2vw, 3.55rem);
+  --step-5: clamp(2.49rem, 1.86rem + 3.15vw, 4.73rem);
+  --step-6: clamp(2.99rem, 2.03rem + 4.8vw, 6.31rem);
+
+  /* Fluid spacing. */
+  --space-3xs: clamp(0.25rem, 0.23rem + 0.11vw, 0.31rem);
+  --space-2xs: clamp(0.5rem, 0.46rem + 0.22vw, 0.63rem);
+  --space-xs: clamp(0.75rem, 0.7rem + 0.27vw, 0.94rem);
+  --space-s: clamp(1rem, 0.93rem + 0.36vw, 1.25rem);
+  --space-m: clamp(1.5rem, 1.39rem + 0.54vw, 1.88rem);
+  --space-l: clamp(2rem, 1.86rem + 0.71vw, 2.5rem);
+  --space-xl: clamp(3rem, 2.79rem + 1.07vw, 3.75rem);
+  --space-2xl: clamp(4rem, 3.71rem + 1.43vw, 5rem);
+  --space-3xl: clamp(6rem, 5.57rem + 2.14vw, 7.5rem);
+
+  --radius: 0.25rem;
+  --gutter: clamp(1rem, 0.6rem + 2vw, 3rem);
+  --max-width: 90rem;
+  --content-width: min(var(--max-width), 100% - 2 * var(--gutter));
+  --nav-height: 3.5rem;
+  --tracking: 0.08em;
+  --measure: 65ch;
+  /* Alexandria's Arabic reads a touch smaller than its Latin at the same size. Tuned from screenshots. */
+  --ar-scale: 1.05;
+
+  /* The construction grid every section aligns to. The center axis sits between the two halves. */
+  --cols: 4;
+  --col-gap: var(--space-s);
+}
+
+@media (min-width: 40em) {
+  :root {
+    --cols: 8;
+  }
+}
+
+@media (min-width: 64em) {
+  :root {
+    --cols: 12;
+  }
 }
 
 /* Letter-spacing breaks the joins between Arabic letters, and the mono font has no Arabic glyphs. */

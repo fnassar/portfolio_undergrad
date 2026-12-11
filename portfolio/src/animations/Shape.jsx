@@ -9,7 +9,7 @@ const outlines = {
 
 const settle = { stiffness: 120, damping: 30 };
 
-export default function Shape({ shape, color, progress, active }) {
+export default function Shape({ shape, progress, active }) {
   const angle = useTransform(progress, (value) =>
     active ? value * 360 * shape.spin : 0,
   );
@@ -19,8 +19,6 @@ export default function Shape({ shape, color, progress, active }) {
     <motion.div
       className={styles.shape}
       style={{ width: `${shape.w}%`, height: `${shape.h}%`, rotate }}
-      animate={{ color }}
-      transition={{ duration: 0.6 }}
     >
       <svg viewBox="0 0 100 100" preserveAspectRatio="none">
         {outlines[shape.kind]}

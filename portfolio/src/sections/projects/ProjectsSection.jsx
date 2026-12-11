@@ -23,10 +23,6 @@ export default function ProjectsSection() {
   const active = tabProjects.find((project) => project.id === activeId) ?? tabProjects[0];
   const position = String(tabProjects.indexOf(active) + 1).padStart(2, "0");
   const total = String(tabProjects.length).padStart(2, "0");
-  const colors = {
-    code: tab === "code" ? active.colors : projectsByCategory.code[0].colors,
-    art: tab === "art" ? active.colors : projectsByCategory.art[0].colors,
-  };
   const openProject = projects.find((project) => project.id === modal.id);
 
   function selectTab(next) {
@@ -47,7 +43,6 @@ export default function ProjectsSection() {
             tabIds={tabIds}
             active={tab}
             onChange={selectTab}
-            colors={colors}
             targetRef={listsRef}
             count={`${position} / ${total}`}
           />
@@ -65,7 +60,6 @@ export default function ProjectsSection() {
       {openProject ? (
         <Modal
           label={pick(openProject.title)}
-          color={openProject.colors[0]}
           onClose={modal.close}
         >
           <ProjectDetail project={openProject} />

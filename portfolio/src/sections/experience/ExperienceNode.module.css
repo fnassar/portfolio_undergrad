@@ -1,8 +1,8 @@
 .node {
   display: grid;
   justify-items: center;
-  gap: 12px;
-  padding: 8px;
+  gap: var(--space-xs);
+  padding: var(--space-2xs);
   border: 0;
   background: none;
   cursor: pointer;
@@ -10,9 +10,9 @@
 }
 
 .diamond {
-  width: 44px;
-  height: 44px;
-  border: 2px solid var(--node-color);
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0.125rem solid var(--accent);
   rotate: 45deg;
   transition:
     background 0.25s,
@@ -34,9 +34,8 @@
 
 .node:hover .diamond,
 .node:focus-visible .diamond {
-  background: var(--node-color);
+  background: var(--accent);
   scale: 1.2;
-  box-shadow: 0 0 32px var(--node-color);
 }
 
 .org {
@@ -46,7 +45,7 @@
 
 .meta {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--step--2);
   letter-spacing: var(--tracking);
   text-transform: uppercase;
   color: var(--fg-muted);

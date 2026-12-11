@@ -1,23 +1,23 @@
 .link {
   display: grid;
-  gap: 20px;
+  gap: var(--space-s);
   color: inherit;
   text-decoration: none;
 }
 
 .title {
-  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  font-size: var(--step-2);
   font-weight: 500;
   transition: color 0.2s;
 }
 
 .link:hover .title,
 .link:focus-visible .title {
-  color: var(--accent-2);
+  color: var(--accent);
 }
 
 .summary {
-  margin: 12px 0 16px;
+  margin: var(--space-xs) 0 var(--space-s);
   color: var(--fg-muted);
   display: -webkit-box;
   -webkit-line-clamp: 2;

@@ -21,7 +21,7 @@
   vector-effect: non-scaling-stroke;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
   .wrapper {
     display: none;
   }

@@ -2,11 +2,11 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 4px;
+  gap: var(--space-3xs);
   padding: 0;
   border: 0;
   background: none;
-  font-size: clamp(1.4rem, 5vw, 3.2rem);
+  font-size: var(--step-4);
   font-weight: 500;
   word-break: break-all;
   text-align: start;
@@ -15,30 +15,30 @@
 }
 
 .email:hover {
-  color: var(--accent-2);
+  color: var(--accent);
 }
 
 .hint {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: var(--step--1);
   color: var(--fg-muted);
 }
 
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 40px;
+  gap: var(--space-xs);
+  margin-top: var(--space-l);
 }
 
 .footer {
-  margin-top: 96px;
+  margin-top: var(--space-2xl);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--step--2);
   color: var(--fg-muted);
 }
 
-@media (min-width: 760px) {
+@media (min-width: 47.5em) {
   .contactSection {
     padding-inline: calc(var(--gutter) + 10vw);
   }

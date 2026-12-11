@@ -3,7 +3,7 @@ import GeoFrame from "../animations/GeoFrame.jsx";
 import useLanguage from "../hooks/useLanguage.js";
 import styles from "./Modal.module.css";
 
-export default function Modal({ label, color, onClose, children }) {
+export default function Modal({ label, onClose, children }) {
   const dialogRef = useRef(null);
   const { t } = useLanguage();
 
@@ -21,7 +21,7 @@ export default function Modal({ label, color, onClose, children }) {
       onClose={onClose}
       onClick={(event) => event.target === event.currentTarget && onClose()}
     >
-      <GeoFrame color={color}>
+      <GeoFrame>
         <button className={styles.close} onClick={onClose}>
           {t.modal.close}
         </button>

@@ -3,7 +3,7 @@ import Shape from "./Shape.jsx";
 import { shapeSets } from "./shapeSets.js";
 import styles from "./ShapeCluster.module.css";
 
-export default function ShapeCluster({ set, colors, targetRef, active }) {
+export default function ShapeCluster({ set, targetRef, active }) {
   const { scrollYProgress } = useScroll({
     target: targetRef,
     offset: ["start end", "end start"],
@@ -20,7 +20,6 @@ export default function ShapeCluster({ set, colors, targetRef, active }) {
         <Shape
           key={`${shape.kind}-${index}`}
           shape={shape}
-          color={colors[index % colors.length]}
           progress={scrollYProgress}
           active={active}
         />

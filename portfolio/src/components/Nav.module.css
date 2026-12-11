@@ -4,17 +4,17 @@
   z-index: 20;
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: var(--space-m);
   height: var(--nav-height);
   padding: 0 var(--gutter);
-  background: color-mix(in srgb, var(--bg) 70%, transparent);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid color-mix(in srgb, var(--line) 50%, transparent);
+  background: var(--bg-glass);
+  backdrop-filter: blur(0.75rem);
+  border-bottom: 1px solid var(--line-faint);
 }
 
 .brand {
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: var(--step-1);
   color: var(--fg);
   text-decoration: none;
 }
@@ -26,11 +26,11 @@
 
 .language {
   order: 1;
-  padding: 4px 12px;
+  padding: var(--space-3xs) var(--space-xs);
   border: 1px solid var(--accent);
-  border-radius: 999px;
+  border-radius: var(--radius);
   background: none;
-  font-size: 0.85rem;
+  font-size: var(--step--1);
   cursor: pointer;
   transition:
     background 0.2s,
@@ -52,7 +52,7 @@
 .links,
 .socials {
   display: flex;
-  gap: 24px;
+  gap: var(--space-m);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -62,7 +62,7 @@
 .socials a {
   color: var(--fg-muted);
   text-decoration: none;
-  font-size: 0.95rem;
+  font-size: var(--step-0);
   transition: color 0.2s;
 }
 
@@ -72,21 +72,21 @@
 }
 
 .socials {
-  gap: 16px;
+  gap: var(--space-s);
 }
 
 .toggle {
   display: none;
   order: 2;
-  padding: 6px 12px;
+  padding: var(--space-3xs) var(--space-xs);
   border: 1px solid var(--line);
   background: none;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: var(--step--1);
   cursor: pointer;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 56em) {
   .toggle {
     display: block;
   }
@@ -100,8 +100,8 @@
     inset: var(--nav-height) 0 auto;
     flex-direction: column;
     align-items: flex-start;
-    gap: 24px;
-    padding: 24px var(--gutter) 32px;
+    gap: var(--space-m);
+    padding: var(--space-m) var(--gutter) var(--space-l);
     background: var(--bg);
     border-bottom: 1px solid var(--line);
   }
@@ -112,10 +112,10 @@
 
   .links {
     flex-direction: column;
-    gap: 16px;
+    gap: var(--space-s);
   }
 
   .links a {
-    font-size: 1.4rem;
+    font-size: var(--step-2);
   }
 }

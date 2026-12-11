@@ -11,12 +11,12 @@
   padding-inline: calc(var(--gutter) + 10vw);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
   .pin {
     position: static;
     height: auto;
-    padding: 4px var(--gutter);
-    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    padding: var(--space-3xs) var(--gutter);
+    background: var(--bg-glass);
     border-bottom: 1px solid var(--line);
   }
 

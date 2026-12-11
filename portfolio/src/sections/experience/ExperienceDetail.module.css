@@ -7,11 +7,11 @@
 }
 
 .org {
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-size: var(--step-3);
 }
 
 .role {
-  margin: 8px 0 24px;
+  margin: var(--space-2xs) 0 var(--space-m);
   color: var(--accent);
 }
 

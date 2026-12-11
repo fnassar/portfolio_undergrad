@@ -1,0 +1,8 @@
+/* The shared construction grid. GridLines draws it; sections compose it so content lands on its lines. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  width: var(--content-width);
+  margin-inline: auto;
+}

@@ -1,5 +1,4 @@
 // `title` / `summary` are { en, ar } pairs.
-// `colors` tint the side shapes while the project is in view (the shapes cycle through the list).
 // `loadWriteup` is optional: projects without it show the summary layout in the popup.
 // `hidden: true` removes a project from the site without deleting it.
 
@@ -18,7 +17,6 @@ const allProjects = [
     },
     image: "/images/CS/CS-1.png",
     tags: ["NLP", "Python", "Research"],
-    colors: ["#8b7cf6", "#5eead4", "#f9a8d4"],
     links: [],
   },
   {
@@ -35,7 +33,6 @@ const allProjects = [
     },
     image: "/images/CS/CS-6.jpg",
     tags: ["ML", "Docker", "Python"],
-    colors: ["#f472b6", "#fbbf24", "#60a5fa"],
     links: [{ label: "GitHub", href: "https://github.com/fnassar/Guess-drawing-ml" }],
   },
   {
@@ -52,7 +49,6 @@ const allProjects = [
     },
     image: "/images/CS/CS-3-thumb.jpg",
     tags: ["Game", "p5.js", "Python"],
-    colors: ["#38bdf8", "#fb923c", "#fde047"],
     links: [{ label: "GitHub", href: "https://github.com/fnassar/feeding-nemo-fork" }],
   },
   {
@@ -69,7 +65,6 @@ const allProjects = [
     },
     image: "/images/CS/CS-5-thumb.jpg",
     tags: ["Product", "Figma", "Research"],
-    colors: ["#a78bfa", "#f9a8d4", "#5eead4"],
     links: [
       { label: "GitHub", href: "https://github.com/fnassar/Prototyping_figma" },
       { label: "Solstice", href: "https://usesolstice.com/" },
@@ -89,7 +84,6 @@ const allProjects = [
     },
     image: "/images/CS/CS-4.jpeg",
     tags: ["Python", "Package"],
-    colors: ["#34d399", "#818cf8", "#fbbf24"],
     links: [
       { label: "GitHub", href: "https://github.com/fnassar/python-fun-calc-package" },
     ],
@@ -109,7 +103,6 @@ const allProjects = [
     },
     image: "/images/CS/CS-2.gif",
     tags: ["Docker", "Full-stack"],
-    colors: ["#fca5a5", "#fde68a", "#93c5fd"],
     links: [
       { label: "GitHub", href: "https://github.com/fnassar/Cookbook-Docker/tree/main" },
     ],
@@ -129,7 +122,6 @@ const allProjects = [
     image: "/images/IM/display/IM-5-thumb.jpg",
     tags: ["p5.js", "Installation", "Louvre Abu Dhabi"],
     team: ["Genie Hou", "Jannah Mokhtar"],
-    colors: ["#f472b6", "#c4b5fd", "#5eead4"],
     links: [{ label: "GitHub", href: "https://github.com/fnassar/morseCode/" }],
     loadWriteup: () => import("../writeups/MorseCode.jsx"),
   },
@@ -148,7 +140,6 @@ const allProjects = [
     image: "/images/IM/display/IM-1.jpg",
     tags: ["Processing", "Arduino", "Physical computing"],
     team: ["Ingy el Sheikh"],
-    colors: ["#facc15", "#60a5fa", "#f472b6"],
     links: [],
     loadWriteup: () => import("../writeups/DigitalDoodle.jsx"),
   },
@@ -167,7 +158,6 @@ const allProjects = [
     image: "/images/IM/display/IM-6-thumb.jpg",
     tags: ["Hydra", "TidalCycles", "Performance"],
     team: ["Marta", "Bato", "Jeongin"],
-    colors: ["#22d3ee", "#e879f9", "#a3e635"],
     links: [
       {
         label: "GitHub",
@@ -191,7 +181,6 @@ const allProjects = [
     image: "/images/IM/display/IM-2.png",
     tags: ["ml5.js", "Socket.io", "Mobile"],
     team: ["Andres Ugartechea"],
-    colors: ["#e5e7eb", "#ef4444", "#a78bfa"],
     links: [
       { label: "GitHub", href: "https://github.com/fnassar/Slenderman" },
       { label: "Play", href: "https://slenderman-scavenger-hunt.glitch.me/" },
@@ -213,7 +202,6 @@ const allProjects = [
     image: "/images/IM/display/IM-11-thumb.jpg",
     tags: ["Robotics", "Arduino", "Performance"],
     team: ["Jannah Mokhtar"],
-    colors: ["#f59e0b", "#a78bfa", "#34d399"],
     links: [{ label: "Video", href: "https://www.youtube.com/shorts/Z11REMjYteA" }],
     loadWriteup: () => import("../writeups/FifiRobot.jsx"),
   },
@@ -231,7 +219,6 @@ const allProjects = [
     },
     image: "/images/IM/display/IM-3.jpg",
     tags: ["Web", "API"],
-    colors: ["#4ade80", "#38bdf8", "#facc15"],
     links: [
       { label: "Live", href: "https://fnassar.github.io/connectionslab/Project1/" },
     ],
@@ -251,7 +238,6 @@ const allProjects = [
     },
     image: "/images/IM/display/IM-4.jpg",
     tags: ["Web"],
-    colors: ["#fb7185", "#93c5fd", "#fde68a"],
     links: [{ label: "Live", href: "https://howl-are-you-mr-rabbit.glitch.me/" }],
   },
   {
@@ -268,7 +254,6 @@ const allProjects = [
     },
     image: "https://raw.githubusercontent.com/fnassar/ArtGallary/master/tunnel.jpg",
     tags: ["Web", "Gallery"],
-    colors: ["#a3e635", "#c084fc", "#38bdf8"],
     links: [{ label: "Live", href: "https://fnassar.github.io/ArtGallary/" }],
   },
   {
@@ -285,7 +270,6 @@ const allProjects = [
     },
     image: "https://fnassar.github.io/UIMP5/assets/images/maldives.jpg",
     tags: ["Web", "Data"],
-    colors: ["#2dd4bf", "#fcd34d", "#fb7185"],
     links: [{ label: "Live", href: "https://fnassar.github.io/UIMP5/" }],
   },
   {
@@ -302,7 +286,6 @@ const allProjects = [
     },
     image: "/images/other/O-3-thumb.jpg",
     tags: ["assisted", "Installation", "Fabrication"],
-    colors: ["#fda4af", "#a5b4fc", "#5eead4"],
     links: [{ label: "Work", href: "https://aaron-sherwood.com/works/mandala/" }],
   },
   {
@@ -320,7 +303,6 @@ const allProjects = [
     },
     image: "/images/other/O-4.jpeg",
     tags: ["assisted", "Installation", "Fabrication"],
-    colors: ["#fde047", "#86efac", "#c084fc"],
     links: [{ label: "Work", href: "https://aaron-sherwood.com/works/micropollen/" }],
   },
 ];
