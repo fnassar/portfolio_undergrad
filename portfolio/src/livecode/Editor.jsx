@@ -1,12 +1,16 @@
 import { useRef, useState } from "react";
 import Bi from "../components/Bi.jsx";
 import { ui } from "../i18n/ui.js";
+import CodeEditor from "./CodeEditor.jsx";
 import { codeToRun, matchKey } from "./editorRun.js";
 import EditorKeys from "./EditorKeys.jsx";
+import { formatCode } from "./formatCode.js";
 import { heroPatch } from "./heroPatch.js";
 import styles from "./Editor.module.css";
 
 const errorLabel = ui("editor.error");
+const label = ui("editor.label");
+const tabHint = ui("editor.tabHint");
 
 function status(error, hidden, ran) {
   if (error) return { en: `${errorLabel.en}: ${error}`, ar: `${errorLabel.ar}: ${error}` };
@@ -16,48 +20,60 @@ function status(error, hidden, ran) {
 
 // Edit the background's Hydra code. This is the one place free-form code runs: it is the visitor's own,
 // in their own browser, and is never saved or shared. `onRun(code, source)` runs `code` and keeps `source`
-// as what the hero shows.
+// as what the hero shows. The run, hide and format keys work anywhere on the screen.
 export default function Editor({ draft, onDraft, onRun, error, onBack }) {
-  const textRef = useRef(null);
+  const viewRef = useRef(null);
   const [hidden, setHidden] = useState(false);
   const [ran, setRan] = useState(false);
-  const message = status(error, hidden, ran);
+  const [formatError, setFormatError] = useState(null);
+  const message = status(error ?? formatError, hidden, ran);
 
   const run = (mode) => {
-    onRun(codeToRun(draft, textRef.current.selectionStart, mode), draft);
+    const cursor = viewRef.current?.state.selection.main.head ?? 0;
+    onRun(codeToRun(draft, cursor, mode), draft);
     setRan(true);
   };
 
-  const onKeyDown = (event) => {
+  const format = async () => {
+    try {
+      onDraft(await formatCode(draft));
+      setFormatError(null);
+    } catch {
+      setFormatError(ui("editor.formatError").en);
+    }
+  };
+
+  // Capture phase: these keys are handled before CodeMirror (or a button) sees them.
+  const onKeyDownCapture = (event) => {
     const action = matchKey(event);
     if (!action) return;
     event.preventDefault();
+    event.stopPropagation();
     if (action === "hide") setHidden((value) => !value);
+    else if (action === "format") format();
     else run(action);
   };
 
   return (
-    <div className={styles.editor}>
+    // The keys listen on the whole screen; the controls inside it are the real interactive elements.
+    // eslint-disable-next-line jsx-a11y/no-static-element-interactions
+    <div className={styles.editor} onKeyDownCapture={onKeyDownCapture}>
       <header className={styles.top}>
         <h2 className={styles.title}>
           <Bi text={ui("editor.title")} />
         </h2>
         <EditorKeys />
       </header>
-      <label htmlFor="hydra-code" className="visually-hidden">
-        <Bi text={ui("editor.label")} />
-      </label>
-      <textarea
-        id="hydra-code"
-        ref={textRef}
-        data-autofocus
-        className={hidden ? `${styles.code} ${styles.hidden}` : styles.code}
+      <p id="editor-hint" className="visually-hidden">
+        {tabHint.en} <span lang="ar" dir="rtl">{tabHint.ar}</span>
+      </p>
+      <CodeEditor
         value={draft}
-        onChange={(event) => onDraft(event.target.value)}
-        onKeyDown={onKeyDown}
-        spellCheck={false}
-        autoCapitalize="off"
-        autoComplete="off"
+        onChange={onDraft}
+        viewRef={viewRef}
+        label={`${label.en} · ${label.ar}`}
+        describedBy="editor-hint"
+        hidden={hidden}
       />
       <footer className={styles.bottom}>
         <button type="button" className={styles.button} onClick={onBack}>
@@ -75,6 +91,9 @@ export default function Editor({ draft, onDraft, onRun, error, onBack }) {
           }}
         >
           <Bi text={ui("editor.reset")} />
+        </button>
+        <button type="button" className={styles.button} onClick={format}>
+          <Bi text={ui("editor.formatButton")} />
         </button>
         <button type="button" className={`${styles.button} ${styles.primary}`} onClick={() => run("all")}>
           <Bi text={ui("editor.run")} />

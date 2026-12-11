@@ -52,7 +52,7 @@
     "format": "format code",
     "comment": "comment line",
     "search": "find",
-    "tabHint": "Tab indents. Press Esc to go back, or Ctrl + M to let Tab move focus.",
+    "tabHint": "Tab indents. Press Esc to go back, or Ctrl + M (Shift + Option + M on a Mac) to let Tab move focus.",
     "formatError": "Can't format yet, the code has a syntax error"
   },
   "projects": {
