@@ -17,21 +17,34 @@ export function codeToRun(text, cursor, mode) {
   return [...context, ...lines.slice(start, end + 1)].join("\n");
 }
 
-// Hydra's own editor keys (https://hydra.ojack.xyz), the main ones. Cmd works for Ctrl on a Mac.
+const mac = /Mac|iPhone|iPad/.test(navigator.platform);
+const mod = mac ? "⌘" : "Ctrl";
+const alt = mac ? "⌥" : "Alt";
+
+// The keys listed in the editor's corner: Hydra's own (https://hydra.ojack.xyz), then the usual code
+// editor ones. Ctrl is ⌘ on a Mac.
 export const editorKeys = [
-  { keys: ["Ctrl", "Shift", "Enter"], label: "editor.all", run: "all" },
-  { keys: ["Ctrl", "Enter"], label: "editor.line", run: "line" },
-  { keys: ["Alt", "Enter"], label: "editor.block", run: "block" },
-  { keys: ["Ctrl", "Shift", "H"], label: "editor.hide" },
+  { keys: [mod, "Shift", "Enter"], label: "editor.all" },
+  { keys: [mod, "Enter"], label: "editor.line" },
+  { keys: [alt, "Enter"], label: "editor.block" },
+  { keys: [mod, "Shift", "H"], label: "editor.hide" },
+  { keys: [mod, alt, "F"], label: "editor.format" },
+  { keys: [mod, "/"], label: "editor.comment" },
+  { keys: [mod, "F"], label: "editor.search" },
 ];
 
-// Which of `editorKeys` a keydown is, if any.
+// Which screen-wide command a keydown is, if any. Letters go by `code`, since ⌥ changes the key's text
+// on a Mac. Formatting also answers to Shift + Alt + F (VS Code) and Ctrl + Shift + F (Hydra).
 export function matchKey(event) {
   const ctrl = event.ctrlKey || event.metaKey;
-  if (event.key === "Enter" && ctrl && event.shiftKey) return "all";
-  if (event.key === "Enter" && ctrl) return "line";
-  if (event.key === "Enter" && event.altKey) return "block";
-  if (ctrl && event.shiftKey && event.key.toLowerCase() === "h") return "hide";
+  const { altKey, shiftKey, key, code } = event;
+  if (key === "Enter" && ctrl && shiftKey) return "all";
+  if (key === "Enter" && ctrl) return "line";
+  if (key === "Enter" && altKey) return "block";
+  if (code === "KeyH" && ctrl && shiftKey) return "hide";
+  if (code === "KeyF" && ((ctrl && altKey) || (shiftKey && altKey) || (ctrl && shiftKey))) {
+    return "format";
+  }
   return null;
 }
 

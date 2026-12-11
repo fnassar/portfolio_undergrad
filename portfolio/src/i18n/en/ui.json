@@ -48,7 +48,12 @@
     "refs": "Hydra references",
     "api": "Functions",
     "docs": "Docs",
-    "editorLink": "Hydra editor"
+    "editorLink": "Hydra editor",
+    "format": "format code",
+    "comment": "comment line",
+    "search": "find",
+    "tabHint": "Tab indents. Press Esc to go back, or Ctrl + M to let Tab move focus.",
+    "formatError": "Can't format yet, the code has a syntax error"
   },
   "projects": {
     "title": "Projects",

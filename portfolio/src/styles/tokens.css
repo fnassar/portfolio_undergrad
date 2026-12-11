@@ -17,6 +17,8 @@
   --visual-strength: 0.8;
   --code-faint: color-mix(in srgb, var(--fg) 22%, transparent);
   --code-comment: color-mix(in srgb, var(--accent) 45%, transparent);
+  --code-active-line: color-mix(in srgb, var(--bg) 55%, transparent);
+  --code-selection: color-mix(in srgb, var(--accent) 35%, transparent);
 
   /* Display: Kufam, a modern Kufi drawn for Latin and Arabic together, for names and headings.
      Text: IBM Plex Sans + Plex Sans Arabic, one family for both scripts, for reading. */

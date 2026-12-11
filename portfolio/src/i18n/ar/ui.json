@@ -48,7 +48,12 @@
     "refs": "مراجع Hydra",
     "api": "الدوال",
     "docs": "الشرح",
-    "editorLink": "محرر Hydra"
+    "editorLink": "محرر Hydra",
+    "format": "تنسيق الكود",
+    "comment": "تعليق السطر",
+    "search": "بحث",
+    "tabHint": "زر Tab يضيف مسافة بادئة. اضغط Esc للرجوع، أو ⁦Ctrl + M⁩ ليتنقل Tab بين العناصر.",
+    "formatError": "لا يمكن التنسيق الآن، في الكود خطأ في الصياغة"
   },
   "projects": {
     "title": "الأعمال",
