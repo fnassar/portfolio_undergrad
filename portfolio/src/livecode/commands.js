@@ -1,7 +1,7 @@
 import { ui } from "../i18n/ui.js";
 
 // The only things the prompt can do. Input is matched against `name()` and looked up here;
-// it is never evaluated.
+// it is never evaluated. (Free-form code is only run from the editor that `edit()` opens.)
 const sections = ["projects", "experience", "about", "contact"];
 const pattern = /^\s*([a-z]+)\s*\(\s*\)\s*;?\s*$/i;
 
@@ -9,6 +9,7 @@ export function runCommand(input) {
   const name = pattern.exec(input)?.[1].toLowerCase();
 
   if (name === "help") return { message: ui("live.help") };
+  if (name === "edit") return { message: ui("live.edit"), action: "edit" };
 
   if (sections.includes(name)) {
     const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;

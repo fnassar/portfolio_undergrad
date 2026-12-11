@@ -5,7 +5,8 @@ import { runCommand } from "./commands.js";
 import styles from "./Prompt.module.css";
 
 // A one-line command prompt. It only runs the whitelisted commands in commands.js. "/" focuses it.
-export default function Prompt() {
+// `edit()` calls `onEdit` to open the code editor.
+export default function Prompt({ onEdit }) {
   const inputRef = useRef(null);
   const [result, setResult] = useState({ message: ui("live.hint") });
 
@@ -25,8 +26,10 @@ export default function Prompt() {
     event.preventDefault();
     const input = inputRef.current;
     if (!input.value.trim()) return;
-    setResult(runCommand(input.value));
+    const next = runCommand(input.value);
+    setResult(next);
     input.value = "";
+    if (next.action === "edit") onEdit();
   };
 
   return (

@@ -1,0 +1,179 @@
+/* The <dialog> itself: the whole screen, see-through to the visuals behind. */
+.screen {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+}
+
+.screen::backdrop {
+  background: transparent;
+}
+
+.editor {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--space-s);
+  width: var(--content-width);
+  height: 100%;
+  margin-inline: auto;
+  padding-block: var(--space-m);
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--space-s);
+}
+
+.title {
+  font-size: var(--step-2);
+  text-shadow: 0 0 1rem var(--bg);
+}
+
+.corner {
+  display: grid;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-s);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-glass);
+  font-size: var(--step--1);
+}
+
+.keys {
+  display: grid;
+  gap: var(--space-3xs);
+  margin: 0;
+}
+
+.refs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3xs) var(--space-s);
+  padding-block-start: var(--space-2xs);
+  border-top: 1px solid var(--line);
+}
+
+.ref {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--space-m);
+}
+
+.key dt {
+  font-family: var(--font-code);
+}
+
+.key dd {
+  margin: 0;
+  color: var(--fg-muted);
+}
+
+.key kbd {
+  padding: 0 0.3em;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-family: inherit;
+  color: var(--fg);
+}
+
+.code {
+  width: 100%;
+  min-height: 0;
+  padding: var(--space-s);
+  border: 1px solid var(--line-faint);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--fg);
+  caret-color: var(--accent);
+  font-family: var(--font-code);
+  font-size: var(--step-0);
+  line-height: 1.7;
+  white-space: pre;
+  text-shadow: 0 0 0.75rem var(--bg), 0 0 0.25rem var(--bg);
+  resize: none;
+  tab-size: 2;
+}
+
+.code:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* Ctrl + Shift + H: only the visuals (and the caret) are left. */
+.hidden {
+  border-color: transparent;
+  color: transparent;
+  text-shadow: none;
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-s);
+}
+
+.status,
+.error {
+  flex: 1 1 16rem;
+  font-size: var(--step--1);
+  color: var(--fg-muted);
+  text-shadow: 0 0 0.75rem var(--bg);
+}
+
+.error {
+  color: var(--accent);
+}
+
+.button {
+  padding: var(--space-2xs) var(--space-s);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-glass);
+  color: var(--fg);
+  font: inherit;
+  font-size: var(--step--1);
+  cursor: pointer;
+}
+
+.button:hover {
+  border-color: var(--accent);
+}
+
+.primary {
+  border-color: var(--accent);
+  background: var(--accent-faint);
+}
+
+@media (max-width: 40em) {
+  .code {
+    font-size: var(--step--1);
+  }
+}
+
+/* Touch screens have no keys to press; the buttons below do the same. */
+@media (pointer: coarse) {
+  .keys {
+    display: none;
+  }
+
+  .refs {
+    padding-block-start: 0;
+    border-top: 0;
+  }
+}

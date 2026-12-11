@@ -24,10 +24,11 @@ function paletteFunction() {
   };
 }
 
-// Hydra (https://hydra.ojack.xyz) drawing `patch`, a trusted code string. hydra-synth loads lazily once
-// the browser is idle. It pauses with the tab (requestAnimationFrame does); with reduced motion it draws one
-// still frame.
-export default function HydraCanvas({ patch }) {
+// Hydra (https://hydra.ojack.xyz) drawing `patch`. hydra-synth loads lazily once the browser is idle.
+// A new `patch` runs on the same instance, the way Hydra's own editor does; `onError` gets the message when
+// it throws (or null when it ran). It pauses with the tab (requestAnimationFrame does); with reduced motion
+// it draws one still frame.
+export default function HydraCanvas({ patch, onError }) {
   const canvasRef = useRef(null);
   const hydraRef = useRef(null);
   const [ready, setReady] = useState(false);
@@ -49,9 +50,7 @@ export default function HydraCanvas({ patch }) {
         detectAudio: false,
         enableStreamCapture: false,
       });
-      const scope = hydra.synth;
-      scope.setFunction(paletteFunction());
-      new Function(...Object.keys(scope), patch)(...Object.values(scope));
+      hydra.synth.setFunction(paletteFunction());
       hydraRef.current = hydra;
       setReady(true);
     };
@@ -64,7 +63,20 @@ export default function HydraCanvas({ patch }) {
       hydraRef.current?.regl.destroy();
       hydraRef.current = null;
     };
-  }, [patch]);
+  }, []);
+
+  useEffect(() => {
+    const hydra = hydraRef.current;
+    if (!ready || !hydra) return;
+    const scope = hydra.synth;
+    try {
+      new Function(...Object.keys(scope), patch)(...Object.values(scope));
+      onError?.(null);
+    } catch (error) {
+      onError?.(error.message);
+    }
+    if (reduce) hydra.tick(16);
+  }, [ready, patch, reduce, onError]);
 
   useEffect(() => {
     const hydra = hydraRef.current;

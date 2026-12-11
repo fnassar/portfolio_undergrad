@@ -24,7 +24,8 @@
   --font-body: "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
   --font-arabic: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-  --font-code: "IBM Plex Mono", ui-monospace, monospace;
+  /* Plex Sans Arabic as the fallback so Arabic in code (comments, the editor) stays joined. */
+  --font-code: "IBM Plex Mono", "IBM Plex Sans Arabic", ui-monospace, monospace;
 
   /* Fluid type: 20rem → 90rem viewport, ratio ~1.2 → ~1.333. */
   --step--2: clamp(0.69rem, 0.66rem + 0.18vw, 0.8rem);

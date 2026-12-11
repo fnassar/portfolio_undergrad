@@ -3,23 +3,23 @@ import ScrollSettle from "../../animations/ScrollSettle.jsx";
 import TextReveal from "../../animations/TextReveal.jsx";
 import { ui } from "../../i18n/ui.js";
 import CodeLayer from "../../livecode/CodeLayer.jsx";
-import { heroPatch } from "../../livecode/heroPatch.js";
 import Prompt from "../../livecode/Prompt.jsx";
 import styles from "./Hero.module.css";
 
 const name = ui("hero.name");
 const tagline = ui("hero.tagline");
 
-// The live-coded scene over the site's Hydra background: the patch typed out, the names and a prompt.
+// The live-coded scene over the site's Hydra background: `code` (the running patch) typed out, the names
+// and a prompt.
 // It stays pinned while the hero scrolls (the names travel from the center down to the anchored-low
 // layout), then scrolls away with the hero.
-export default function Hero() {
+export default function Hero({ code, onEdit }) {
   const ref = useRef(null);
 
   return (
     <header id="top" ref={ref} className={styles.hero}>
       <ScrollSettle target={ref} className={styles.stage}>
-        <CodeLayer code={heroPatch} />
+        <CodeLayer code={code} />
         <div className={styles.content}>
           <div className={styles.spread}>
             <p lang="en" className={`${styles.tagline} ${styles.en}`} data-settle="3">
@@ -37,7 +37,7 @@ export default function Hero() {
               </span>
             </h1>
           </div>
-          <Prompt />
+          <Prompt onEdit={onEdit} />
         </div>
       </ScrollSettle>
     </header>

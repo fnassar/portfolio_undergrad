@@ -26,9 +26,29 @@
     "palette": "لون واحد",
     "prompt": "أمر",
     "hint": "اكتب ⁦help()⁩",
-    "help": "جرّب ⁦projects()⁩ أو ⁦experience()⁩ أو ⁦about()⁩ أو ⁦contact()⁩",
+    "help": "جرّب ⁦projects()⁩ أو ⁦experience()⁩ أو ⁦about()⁩ أو ⁦contact()⁩ أو ⁦edit()⁩ لتغيير الخلفية",
     "unknown": "ليس أمرًا. اكتب ⁦help()⁩ لرؤية القائمة.",
-    "going": "الانتقال إلى"
+    "going": "الانتقال إلى",
+    "edit": "فتح المحرر"
+  },
+  "editor": {
+    "title": "عدّل الكود",
+    "label": "كود Hydra",
+    "keys": "المفاتيح",
+    "all": "تشغيل الكل",
+    "line": "تشغيل السطر",
+    "block": "تشغيل الكتلة",
+    "hide": "إخفاء الكود أو إظهاره",
+    "run": "تشغيل",
+    "reset": "استعادة الأصل",
+    "back": "رجوع",
+    "running": "يعمل الآن. ارجع لتبقى هذه الخلفية.",
+    "error": "خطأ",
+    "hidden": "الكود مخفي. اضغط ⁦Ctrl + Shift + H⁩ لإظهاره.",
+    "refs": "مراجع Hydra",
+    "api": "الدوال",
+    "docs": "الشرح",
+    "editorLink": "محرر Hydra"
   },
   "projects": {
     "title": "الأعمال",

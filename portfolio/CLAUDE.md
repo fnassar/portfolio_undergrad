@@ -49,7 +49,7 @@ src/
   components/   reusable UI with no art in it (Nav, Modal, Section, SectionHeading, Bi, Pair, ShapeMark, TagList, LinkButton)
   writeups/     project write-ups, built from writeups/blocks/*
   animations/   all motion and art (SiteVisuals, HydraCanvas, ScrollSettle, TextReveal, useTyping)
-  livecode/     the hero's live-coding layer: heroPatch, CodeLayer, Prompt, commands
+  livecode/     the live-coding layer: heroPatch, CodeLayer, Prompt, commands, Editor (+ editorRun)
   hooks/        shared hooks (useHashModal, useKashida)
   i18n/         en/ and ar/ JSON text, ui.js (ui/pick), kashida.js
 ```
@@ -82,7 +82,9 @@ English and Arabic are shown together everywhere, as equals, like a bilingual ed
 - **Background:** `SiteVisuals` (in `App`) is a fixed Hydra canvas behind the whole site. Its strength follows the scroll: faint at the top, full once the hero settles, then a dimmer reading level under the sections (kept for text contrast). Sections have no background of their own.
 - **Hero:** a pinned stage over that background with the running patch typed out (`CodeLayer`), the names and a prompt. It scrolls away with the hero.
 - **Patches are trusted strings we write** (`livecode/heroPatch.js`). The same string is shown and run. Comments are `// English · العربية`, with the text from `ui.json` (`live.*`). Every patch ends in `.palette()`, which maps brightness from `--bg` to `--accent`, so the visuals never leave the palette.
-- **The prompt never evaluates input.** `livecode/commands.js` matches `name()` against a whitelist (`help`, `projects`, `experience`, `about`, `contact`). New commands go there, with their messages in both languages.
+- **The prompt never evaluates input.** `livecode/commands.js` matches `name()` against a whitelist (`help`, `projects`, `experience`, `about`, `contact`, `edit`). New commands go there, with their messages in both languages.
+- **The editor (`edit()`) is the one place free-form code runs**: the visitor's own code, in their own browser, on the same Hydra instance. It is held in `App` state only. Never load editor code from the URL, storage or anywhere shareable. "Go back" keeps whatever last ran as the background, and the hero shows that code.
+- Editor keys follow Hydra's own (`editorKeys` in `livecode/editorRun.js`): Ctrl+Shift+Enter run all, Ctrl+Enter run line, Alt+Enter run block, Ctrl+Shift+H hide the code. A line or block runs with the code's one-line `const`s. Esc or "Go back" closes it.
 - `hydra-synth` is imported lazily on idle and must stay out of the main chunk. It pauses with the tab; with reduced motion it draws one still frame. `vite.config.js` defines `global` for it.
 - Names travel with `ScrollSettle`: mark elements `data-settle="n"` (their order when stacked in the center). It exposes `--settle` (0 → 1) to CSS.
 

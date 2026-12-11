@@ -1,8 +1,12 @@
 import { MotionConfig } from "motion/react";
+import { useState } from "react";
+import ScreenTransition from "./animations/ScreenTransition.jsx";
 import SiteVisuals from "./animations/SiteVisuals.jsx";
 import Bi from "./components/Bi.jsx";
 import Nav from "./components/Nav.jsx";
 import { ui } from "./i18n/ui.js";
+import Editor from "./livecode/Editor.jsx";
+import editorStyles from "./livecode/Editor.module.css";
 import { heroPatch } from "./livecode/heroPatch.js";
 import About from "./sections/about/About.jsx";
 import Contact from "./sections/contact/Contact.jsx";
@@ -11,21 +15,45 @@ import Hero from "./sections/hero/Hero.jsx";
 import ProjectsSection from "./sections/projects/ProjectsSection.jsx";
 import styles from "./App.module.css";
 
+const editorTitle = ui("editor.title");
+
 export default function App() {
+  // What Hydra runs, and the code the hero shows. The editor changes both; they stay after "Go back".
+  const [live, setLive] = useState({ run: heroPatch, source: heroPatch });
+  const [draft, setDraft] = useState(heroPatch);
+  const [editing, setEditing] = useState(false);
+  const [error, setError] = useState(null);
+
   return (
     <MotionConfig reducedMotion="user">
       <a className="skip-link" href="#main">
         <Bi text={ui("nav.skip")} />
       </a>
-      <SiteVisuals patch={heroPatch} />
-      <Nav />
-      <main id="main" className={styles.main}>
-        <Hero />
-        <ProjectsSection />
-        <ExperienceSection />
-        <About />
-        <Contact />
-      </main>
+      <SiteVisuals patch={live.run} full={editing} onError={setError} />
+      <div className={editing ? `${styles.page} ${styles.away}` : styles.page}>
+        <Nav />
+        <main id="main" className={styles.main}>
+          <Hero code={live.source} onEdit={() => setEditing(true)} />
+          <ProjectsSection />
+          <ExperienceSection />
+          <About />
+          <Contact />
+        </main>
+      </div>
+      <ScreenTransition
+        open={editing}
+        label={`${editorTitle.en} · ${editorTitle.ar}`}
+        className={editorStyles.screen}
+        onClose={() => setEditing(false)}
+      >
+        <Editor
+          draft={draft}
+          onDraft={setDraft}
+          onRun={(run, source) => setLive({ run, source })}
+          error={error}
+          onBack={() => setEditing(false)}
+        />
+      </ScreenTransition>
     </MotionConfig>
   );
 }

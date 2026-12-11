@@ -26,9 +26,29 @@
     "palette": "one color",
     "prompt": "Command",
     "hint": "type help()",
-    "help": "Try projects(), experience(), about() or contact()",
+    "help": "Try projects(), experience(), about(), contact() or edit() to change the visuals",
     "unknown": "Not a command. Type help() to see the list.",
-    "going": "Going to"
+    "going": "Going to",
+    "edit": "Opening the editor"
+  },
+  "editor": {
+    "title": "Edit the code",
+    "label": "Hydra code",
+    "keys": "Keys",
+    "all": "run all",
+    "line": "run line",
+    "block": "run block",
+    "hide": "hide or show the code",
+    "run": "Run",
+    "reset": "Reset",
+    "back": "Go back",
+    "running": "Running. Go back to keep it as the background.",
+    "error": "Error",
+    "hidden": "Code hidden. Press Ctrl + Shift + H to show it.",
+    "refs": "Hydra references",
+    "api": "Functions",
+    "docs": "Docs",
+    "editorLink": "Hydra editor"
   },
   "projects": {
     "title": "Projects",

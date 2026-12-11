@@ -3,3 +3,15 @@
   position: relative;
   z-index: 1;
 }
+
+.page {
+  transition:
+    opacity 0.4s ease,
+    visibility 0.4s;
+}
+
+/* While the code editor is open, only the visuals stay behind it. */
+.away {
+  visibility: hidden;
+  opacity: 0;
+}
