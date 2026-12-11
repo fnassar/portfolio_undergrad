@@ -1,5 +1,6 @@
 import { MotionConfig } from "motion/react";
 import { lazy, Suspense, useState } from "react";
+import useHistoryScreen from "./hooks/useHistoryScreen.js";
 import ScreenTransition from "./animations/ScreenTransition.jsx";
 import SiteVisuals from "./animations/SiteVisuals.jsx";
 import Bi from "./components/Bi.jsx";
@@ -22,7 +23,8 @@ export default function App() {
   // What Hydra runs, and the code the hero shows. The editor changes both; they stay after "Go back".
   const [live, setLive] = useState({ run: heroPatch, source: heroPatch });
   const [draft, setDraft] = useState(heroPatch);
-  const [editing, setEditing] = useState(false);
+  // The browser's Back button closes the editor, like its own Go back button.
+  const [editing, openEditor, closeEditor] = useHistoryScreen("editor");
   const [error, setError] = useState(null);
 
   return (
@@ -34,7 +36,7 @@ export default function App() {
       <div className={editing ? `${styles.page} ${styles.away}` : styles.page}>
         <Nav />
         <main id="main" className={styles.main}>
-          <Hero code={live.source} onEdit={() => setEditing(true)} />
+          <Hero code={live.source} onEdit={openEditor} />
           <ProjectsSection />
           <ExperienceSection />
           <About />
@@ -45,7 +47,7 @@ export default function App() {
         open={editing}
         label={`${editorTitle.en} · ${editorTitle.ar}`}
         className={editorStyles.screen}
-        onClose={() => setEditing(false)}
+        onClose={closeEditor}
       >
         <Suspense fallback={null}>
           <Editor
@@ -53,7 +55,7 @@ export default function App() {
             onDraft={setDraft}
             onRun={(run, source) => setLive({ run, source })}
             error={error}
-            onBack={() => setEditing(false)}
+            onBack={closeEditor}
           />
         </Suspense>
       </ScreenTransition>
