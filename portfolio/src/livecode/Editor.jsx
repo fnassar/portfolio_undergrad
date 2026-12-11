@@ -58,7 +58,6 @@ export default function Editor({ draft, onDraft, onRun, error, onBack }) {
 
   return (
     // The keys listen on the whole screen; the controls inside it are the real interactive elements.
-    // eslint-disable-next-line jsx-a11y/no-static-element-interactions
     <div className={styles.editor} onKeyDownCapture={onKeyDownCapture}>
       <header className={styles.top}>
         <h2 className={styles.title}>
