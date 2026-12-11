@@ -1,0 +1,7 @@
+.visuals {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: calc(var(--visual-strength) * var(--rise, 1));
+  pointer-events: none;
+}

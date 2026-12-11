@@ -1,61 +1,15 @@
 /* Layered so a section's own `className` always overrides it, whatever order the CSS loads in. */
 @layer section-base {
   .section {
-    --pad-top: var(--space-3xl);
-    position: relative;
-    max-width: var(--max-width);
-    margin: 0 auto;
-    padding: var(--pad-top) var(--gutter) var(--space-3xl);
+    width: var(--content-width);
+    margin-inline: auto;
+    padding-block: var(--space-3xl) 0;
+    container-type: inline-size;
   }
 }
 
-.section[data-aside="true"] {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 1.5fr;
-  gap: var(--space-xl);
-}
-
-/* Starts at the section's top edge (above the padding) so sticky content lines up with it. */
-.aside {
-  margin-top: calc(-1 * var(--pad-top));
-}
-
-.header {
-  margin-bottom: var(--space-xl);
-}
-
-.kicker {
-  margin: 0 0 var(--space-2xs);
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
-  letter-spacing: var(--tracking);
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-.title {
-  font-size: var(--step-5);
-}
-
-@media (max-width: 47.5em) {
-  .section[data-aside="true"] {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-  /* Interleave: header, then the aside as a sticky bar, then the content. */
-  .section[data-aside="true"] .main {
-    display: contents;
-  }
-
-  .section[data-aside="true"] .header {
-    order: -1;
-  }
-
-  .aside {
-    position: sticky;
-    top: var(--nav-height);
-    z-index: 2;
-    margin: 0 calc(-1 * var(--gutter)) var(--space-m);
-  }
+/* Focus lands on a section only as a jump target (from the prompt); it is not a control.
+   Outside the layer so it wins over the global focus ring. */
+.section:focus {
+  outline: none;
 }

@@ -13,10 +13,18 @@
   --bg-glass: color-mix(in srgb, var(--bg) 82%, transparent);
   --backdrop: color-mix(in srgb, var(--bg) 90%, transparent);
   --code-bg: color-mix(in srgb, var(--bg) 70%, black);
+  /* The Hydra background's peak strength (SiteVisuals dims it under sections), and the hero's faint code. */
+  --visual-strength: 0.8;
+  --code-faint: color-mix(in srgb, var(--fg) 22%, transparent);
+  --code-comment: color-mix(in srgb, var(--accent) 45%, transparent);
 
-  --font-body: "Alexandria", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --font-code: "JetBrains Mono", ui-monospace, monospace;
+  /* Display: Kufam, a modern Kufi drawn for Latin and Arabic together, for names and headings.
+     Text: IBM Plex Sans + Plex Sans Arabic, one family for both scripts, for reading. */
+  --font-display: "Kufam", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-code: "IBM Plex Mono", ui-monospace, monospace;
 
   /* Fluid type: 20rem → 90rem viewport, ratio ~1.2 → ~1.333. */
   --step--2: clamp(0.69rem, 0.66rem + 0.18vw, 0.8rem);
@@ -47,8 +55,10 @@
   --nav-height: 3.5rem;
   --tracking: 0.08em;
   --measure: 65ch;
-  /* Alexandria's Arabic reads a touch smaller than its Latin at the same size. Tuned from screenshots. */
-  --ar-scale: 1.05;
+  /* Alexandria's Arabic runs taller than its Latin. These even out the visual size (tuned from screenshots):
+     text sizes match as is; display sizes take the Arabic down a little. */
+  --ar-scale: 1;
+  --ar-display-scale: 1;
 
   /* The construction grid every section aligns to. The center axis sits between the two halves. */
   --cols: 4;
@@ -65,10 +75,4 @@
   :root {
     --cols: 12;
   }
-}
-
-/* Letter-spacing breaks the joins between Arabic letters, and the mono font has no Arabic glyphs. */
-:root[lang="ar"] {
-  --tracking: 0;
-  --font-mono: var(--font-body);
 }

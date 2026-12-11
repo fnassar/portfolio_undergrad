@@ -1,64 +1,75 @@
 import ExternalLink from "../components/ExternalLink.jsx";
-import useLanguage from "../hooks/useLanguage.js";
+import Pair from "../components/Pair.jsx";
+import { pick } from "../i18n/ui.js";
 import ar from "../i18n/ar/fifiRobot.json";
 import en from "../i18n/en/fifiRobot.json";
 import BulletList from "./blocks/BulletList.jsx";
-import Columns from "./blocks/Columns.jsx";
 import Gallery from "./blocks/Gallery.jsx";
 import Panel from "./blocks/Panel.jsx";
+import Paragraphs from "./blocks/Paragraphs.jsx";
 import VideoEmbed from "./blocks/VideoEmbed.jsx";
 import WriteupSection from "./blocks/WriteupSection.jsx";
 import FifiTechnical from "./FifiTechnical.jsx";
 
 const text = { en, ar };
 const buildFiles = ["cactus", "robot1", "robot2", "robot3", "robot4"];
+const build = buildFiles.map((name, index) => ({
+  src: `/images/IM/docs/fifi/${name}.jpg`,
+  caption: pick(text, ["build", index]),
+}));
 const timelineLinks = [
   "https://www.youtube.com/watch?v=lRXLAeogv5U",
   "https://youtube.com/shorts/kRtGvE6MrPE",
 ];
 
 export default function FifiRobot() {
-  const t = useLanguage().pick(text);
-  const build = buildFiles.map((name, index) => ({
-    src: `/images/IM/docs/fifi/${name}.jpg`,
-    caption: t.build[index],
-  }));
-
   return (
     <>
-      <p>{t.intro}</p>
-      <VideoEmbed src="https://www.youtube.com/embed/Z11REMjYteA" title={t.videoTitle} />
+      <Paragraphs items={pick(text, "intro")} />
+      <VideoEmbed src="https://www.youtube.com/embed/Z11REMjYteA" title={en.videoTitle} />
 
-      <WriteupSection title={t.timelineTitle}>
-        <Columns>
-          {t.timeline.map((entry, index) => (
-            <Panel key={entry.date} title={entry.date}>
-              <p>{entry.text}</p>
-              <ExternalLink href={timelineLinks[index]}>{entry.link}</ExternalLink>
+      <WriteupSection title={pick(text, "timelineTitle")}>
+        {en.timeline.map((entry, index) => (
+          <Pair key={entry.date} text={pick(text, ["timeline", index])}>
+            {(item) => (
+              <Panel title={item.date}>
+                <p>{item.text}</p>
+                <ExternalLink href={timelineLinks[index]}>{item.link}</ExternalLink>
+              </Panel>
+            )}
+          </Pair>
+        ))}
+      </WriteupSection>
+
+      <WriteupSection title={pick(text, "conceptTitle")}>
+        <Pair text={text}>
+          {(t) => (
+            <Panel title={t.charactersTitle}>
+              <BulletList items={t.characters} />
             </Panel>
-          ))}
-        </Columns>
+          )}
+        </Pair>
+        <Pair text={text}>
+          {(t) => (
+            <Panel title={t.scriptTitle}>
+              <BulletList items={t.script} />
+            </Panel>
+          )}
+        </Pair>
       </WriteupSection>
 
-      <WriteupSection title={t.conceptTitle}>
-        <Columns>
-          <Panel title={t.charactersTitle}>
-            <BulletList items={t.characters} />
-          </Panel>
-          <Panel title={t.scriptTitle}>
-            <BulletList items={t.script} />
-          </Panel>
-        </Columns>
-      </WriteupSection>
-
-      <WriteupSection title={t.productionTitle}>
+      <WriteupSection title={pick(text, "productionTitle")}>
         <Gallery images={build} />
-        <Panel title={t.challengesTitle}>
-          <BulletList items={t.challenges} />
-        </Panel>
+        <Pair text={text}>
+          {(t) => (
+            <Panel title={t.challengesTitle}>
+              <BulletList items={t.challenges} />
+            </Panel>
+          )}
+        </Pair>
       </WriteupSection>
 
-      <FifiTechnical t={t} />
+      <FifiTechnical text={text} />
     </>
   );
 }

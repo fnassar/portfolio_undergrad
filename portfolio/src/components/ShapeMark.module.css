@@ -1,0 +1,18 @@
+.mark {
+  flex: none;
+  width: 0.7em;
+  height: 0.7em;
+  overflow: visible;
+  color: var(--accent);
+}
+
+.mark :is(rect, polygon) {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.mark[data-filled="true"] :is(rect, polygon) {
+  fill: currentColor;
+}

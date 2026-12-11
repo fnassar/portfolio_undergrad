@@ -1,14 +1,20 @@
+.contactSection {
+  padding-block-end: var(--space-xl);
+}
+
 .email {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-3xs);
+  gap: var(--space-2xs);
   padding: 0;
   border: 0;
   background: none;
-  font-size: var(--step-4);
+  font-family: var(--font-display);
+  /* Shrinks with the section so the address stays on one line on small phones. */
+  font-size: clamp(var(--step-1), 7.5cqi, var(--step-4));
   font-weight: 500;
-  word-break: break-all;
+  overflow-wrap: anywhere;
   text-align: start;
   cursor: pointer;
   transition: color 0.2s;
@@ -19,8 +25,9 @@
 }
 
 .hint {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: var(--step--1);
+  font-weight: 400;
   color: var(--fg-muted);
 }
 
@@ -28,18 +35,11 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-xs);
-  margin-top: var(--space-l);
+  margin-block-start: var(--space-l);
 }
 
 .footer {
-  margin-top: var(--space-2xl);
-  font-family: var(--font-mono);
-  font-size: var(--step--2);
+  margin-block-start: var(--space-2xl);
+  font-size: var(--step--1);
   color: var(--fg-muted);
-}
-
-@media (min-width: 47.5em) {
-  .contactSection {
-    padding-inline: calc(var(--gutter) + 10vw);
-  }
 }

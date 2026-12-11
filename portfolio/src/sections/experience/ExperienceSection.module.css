@@ -1,43 +1,22 @@
-.map {
-  position: relative;
-  min-height: 26.25rem;
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-m);
+  margin: 0 0 var(--space-l);
+  padding: 0;
+  list-style: none;
+  font-size: var(--step--1);
+  color: var(--fg-muted);
 }
 
-.nodes {
-  position: relative;
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
-  height: 26.25rem;
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+
+.timeline {
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.nodes > li {
-  display: grid;
-  place-items: center;
-  align-self: start;
-  height: 70%;
-}
-
-.nodes > li:nth-child(even) {
-  align-self: end;
-}
-
-@media (max-width: 47.5em) {
-  .nodes {
-    grid-auto-flow: row;
-    gap: var(--space-l);
-    height: auto;
-  }
-
-  .nodes > li {
-    height: auto;
-    justify-self: start;
-  }
-
-  .nodes > li:nth-child(even) {
-    justify-self: end;
-  }
 }

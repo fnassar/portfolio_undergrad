@@ -1,42 +1,30 @@
-import { useState } from "react";
-import ConstellationLine from "../../animations/ConstellationLine.jsx";
-import Modal from "../../components/Modal.jsx";
+import Bi from "../../components/Bi.jsx";
 import Section from "../../components/Section.jsx";
-import { experience } from "../../data/experience.js";
-import useLanguage from "../../hooks/useLanguage.js";
-import ExperienceDetail from "./ExperienceDetail.jsx";
-import ExperienceNode from "./ExperienceNode.jsx";
+import ShapeMark from "../../components/ShapeMark.jsx";
+import { experience, typeMarkers } from "../../data/experience.js";
+import { ui } from "../../i18n/ui.js";
 import styles from "./ExperienceSection.module.css";
+import TimelineItem from "./TimelineItem.jsx";
+
+const title = ui("experience.title");
+const typesInUse = [...new Set(experience.map((item) => item.type))];
 
 export default function ExperienceSection() {
-  const [openId, setOpenId] = useState(null);
-  const { t, pick } = useLanguage();
-  const openItem = experience.find((item) => item.id === openId);
-
   return (
-    <Section id="experience" kicker={t.experience.kicker} title={t.experience.title}>
-      <div className={styles.map}>
-        <ConstellationLine count={experience.length} />
-        <ol className={styles.nodes}>
-          {experience.map((item, index) => (
-            <ExperienceNode
-              key={item.id}
-              item={item}
-              index={index}
-              onOpen={() => setOpenId(item.id)}
-            />
-          ))}
-        </ol>
-      </div>
-
-      {openItem ? (
-        <Modal
-          label={pick(openItem.org)}
-          onClose={() => setOpenId(null)}
-        >
-          <ExperienceDetail item={openItem} />
-        </Modal>
-      ) : null}
+    <Section id="experience" title={title}>
+      <ul className={styles.legend}>
+        {typesInUse.map((type) => (
+          <li key={type}>
+            <ShapeMark {...typeMarkers[type]} />
+            <Bi text={ui(`experience.types.${type}`)} />
+          </li>
+        ))}
+      </ul>
+      <ol className={styles.timeline}>
+        {experience.map((item) => (
+          <TimelineItem key={item.id} item={item} />
+        ))}
+      </ol>
     </Section>
   );
 }

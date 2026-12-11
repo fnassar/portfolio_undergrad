@@ -1,27 +1,37 @@
 .dialog {
-  width: min(60rem, 100% - 2 * var(--gutter));
+  width: min(72rem, 100% - 2 * var(--gutter));
   max-width: none;
-  max-height: none;
+  max-height: calc(100dvh - 2 * var(--gutter));
   padding: 0;
-  border: 0;
-  background: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-raised);
   color: inherit;
-  overflow: visible;
+  overscroll-behavior: contain;
 }
 
 .dialog::backdrop {
   background: var(--backdrop);
 }
 
+.body {
+  padding: var(--space-s) var(--space-m) var(--space-l);
+  container-type: inline-size;
+}
+
 .close {
   position: sticky;
   top: 0;
-  float: inline-end;
   z-index: 1;
+  display: flex;
+  width: fit-content;
+  margin-inline-start: auto;
+  gap: var(--space-2xs);
+  margin-block-end: var(--space-s);
   padding: var(--space-3xs) var(--space-xs);
   border: 1px solid var(--line);
+  border-radius: var(--radius);
   background: var(--bg-raised);
-  font-family: var(--font-mono);
   font-size: var(--step--1);
   cursor: pointer;
 }

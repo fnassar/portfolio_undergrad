@@ -1,11 +1,12 @@
 import { useEffect, useRef } from "react";
-import GeoFrame from "../animations/GeoFrame.jsx";
-import useLanguage from "../hooks/useLanguage.js";
+import { ui } from "../i18n/ui.js";
+import Bi from "./Bi.jsx";
 import styles from "./Modal.module.css";
+
+const closeLabel = ui("modal.close");
 
 export default function Modal({ label, onClose, children }) {
   const dialogRef = useRef(null);
-  const { t } = useLanguage();
 
   useEffect(() => {
     if (!dialogRef.current.open) dialogRef.current.showModal();
@@ -21,12 +22,12 @@ export default function Modal({ label, onClose, children }) {
       onClose={onClose}
       onClick={(event) => event.target === event.currentTarget && onClose()}
     >
-      <GeoFrame>
-        <button className={styles.close} onClick={onClose}>
-          {t.modal.close}
+      <div className={styles.body}>
+        <button type="button" className={styles.close} onClick={onClose}>
+          <Bi text={closeLabel} /> <span aria-hidden="true">✕</span>
         </button>
         {children}
-      </GeoFrame>
+      </div>
     </dialog>
   );
 }

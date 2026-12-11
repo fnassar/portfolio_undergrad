@@ -1,42 +1,34 @@
 import { useState } from "react";
 import { email, profiles, resumeUrl } from "../data/socials.js";
-import useLanguage from "../hooks/useLanguage.js";
+import { ui } from "../i18n/ui.js";
+import Bi from "./Bi.jsx";
 import ExternalLink from "./ExternalLink.jsx";
 import Icon from "./Icon.jsx";
 import styles from "./Nav.module.css";
 
 const sectionIds = ["projects", "experience", "about", "contact"];
+const iconLinks = [
+  { label: ui("nav.email").en, href: `mailto:${email}`, icon: "mail" },
+  ...profiles,
+];
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
-  const { t, toggle } = useLanguage();
-  const iconLinks = [
-    { label: t.nav.email, href: `mailto:${email}`, icon: "mail" },
-    ...profiles,
-  ];
 
   return (
     <nav className={styles.nav} data-open={open}>
       <a className={styles.brand} href="#top">
-        {t.brand.first}
-        <span>{t.brand.last}</span>
+        <Bi text={ui("brand.first")} />
       </a>
 
       <button
-        className={styles.language}
-        aria-label={t.nav.languageLabel}
-        onClick={toggle}
-      >
-        {t.nav.language}
-      </button>
-
-      <button
+        type="button"
         className={styles.toggle}
         aria-expanded={open}
         aria-controls="nav-menu"
         onClick={() => setOpen(!open)}
       >
-        {open ? t.nav.close : t.nav.menu}
+        <Bi text={ui(open ? "nav.close" : "nav.menu")} />
       </button>
 
       <div id="nav-menu" className={styles.menu}>
@@ -44,12 +36,14 @@ export default function Nav() {
           {sectionIds.map((id) => (
             <li key={id}>
               <a href={`#${id}`} onClick={() => setOpen(false)}>
-                {t.nav[id]}
+                <Bi text={ui(`nav.${id}`)} />
               </a>
             </li>
           ))}
           <li>
-            <ExternalLink href={resumeUrl}>{t.nav.resume} ↗</ExternalLink>
+            <ExternalLink href={resumeUrl}>
+              <Bi text={ui("nav.resume")} /> <span aria-hidden="true">↗</span>
+            </ExternalLink>
           </li>
         </ul>
 

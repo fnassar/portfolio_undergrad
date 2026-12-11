@@ -1,0 +1,53 @@
+import { useEffect, useRef, useState } from "react";
+import Bi from "../components/Bi.jsx";
+import { ui } from "../i18n/ui.js";
+import { runCommand } from "./commands.js";
+import styles from "./Prompt.module.css";
+
+// A one-line command prompt. It only runs the whitelisted commands in commands.js. "/" focuses it.
+export default function Prompt() {
+  const inputRef = useRef(null);
+  const [result, setResult] = useState({ message: ui("live.hint") });
+
+  useEffect(() => {
+    const onKey = (event) => {
+      const input = inputRef.current;
+      const typing = event.target.closest?.("input, textarea, [contenteditable]");
+      if (event.key !== "/" || typing || input.closest("[inert]")) return;
+      event.preventDefault();
+      input.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const onSubmit = (event) => {
+    event.preventDefault();
+    const input = inputRef.current;
+    if (!input.value.trim()) return;
+    setResult(runCommand(input.value));
+    input.value = "";
+  };
+
+  return (
+    <form className={styles.prompt} onSubmit={onSubmit}>
+      <label className={styles.label}>
+        <span aria-hidden="true" className={styles.caret}>
+          &gt;
+        </span>
+        <Bi text={ui("live.prompt")} className="visually-hidden" />
+        <input
+          ref={inputRef}
+          className={styles.input}
+          spellCheck={false}
+          autoComplete="off"
+          autoCapitalize="off"
+          enterKeyHint="go"
+        />
+      </label>
+      <output aria-live="polite" className={result.error ? styles.error : styles.result}>
+        <Bi text={result.message} />
+      </output>
+    </form>
+  );
+}

@@ -5,6 +5,7 @@
 }
 
 html {
+  color-scheme: dark;
   scroll-behavior: smooth;
   scroll-padding-top: var(--nav-height);
 }
@@ -14,7 +15,7 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-body);
-  font-weight: 300;
+  font-weight: 400;
   font-size: var(--step-0);
   line-height: 1.6;
   overflow-x: hidden;
@@ -22,8 +23,17 @@ body {
 
 /* Arabic never takes letter-spacing (it breaks the joins) and never uses the Latin-only mono font. */
 :lang(ar) {
-  font-family: var(--font-body);
+  font-family: var(--font-arabic);
   letter-spacing: 0 !important;
+}
+
+:where(h1, h2, h3, h4) :lang(ar),
+:where(h1, h2, h3, h4):lang(ar) {
+  font-family: var(--font-display);
+}
+
+/* Arabic running text needs more room for its ascenders and dots than Latin. */
+:where(p, li, dd):lang(ar) {
   line-height: 1.8;
 }
 
@@ -32,8 +42,10 @@ h2,
 h3,
 h4 {
   margin: 0;
-  font-weight: 700;
-  line-height: 1.1;
+  font-family: var(--font-display);
+  text-wrap: balance;
+  font-weight: 600;
+  line-height: 1.15;
 }
 
 p {
@@ -44,6 +56,11 @@ a {
   color: var(--accent);
 }
 
+/* The UA's `match-parent` resolves to a physical side and leaks into nested RTL text. */
+li {
+  text-align: start;
+}
+
 img {
   display: block;
   max-width: 100%;
@@ -52,6 +69,27 @@ img {
 button {
   font: inherit;
   color: inherit;
+}
+
+a,
+button {
+  touch-action: manipulation;
+}
+
+.skip-link {
+  position: fixed;
+  inset-block-start: var(--space-2xs);
+  inset-inline-start: var(--space-2xs);
+  z-index: 30;
+  padding: var(--space-2xs) var(--space-s);
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--bg);
+  translate: 0 -200%;
+}
+
+.skip-link:focus-visible {
+  translate: 0 0;
 }
 
 ::selection {

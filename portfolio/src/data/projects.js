@@ -309,4 +309,7 @@ const allProjects = [
 
 export const projects = allProjects.filter((project) => !project.hidden);
 
+// Square = code, triangle = art: the mark shown on cards, tabs and the write-up header.
+export const categoryShape = { code: "square", art: "triangle" };
+
 export const projectsByCategory = Object.groupBy(projects, (project) => project.category);

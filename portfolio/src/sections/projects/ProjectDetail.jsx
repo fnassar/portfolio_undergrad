@@ -1,8 +1,11 @@
 import { lazy, Suspense } from "react";
+import Bi from "../../components/Bi.jsx";
 import LinkButton from "../../components/LinkButton.jsx";
+import Pair from "../../components/Pair.jsx";
+import ShapeMark from "../../components/ShapeMark.jsx";
 import TagList from "../../components/TagList.jsx";
-import { projects } from "../../data/projects.js";
-import useLanguage from "../../hooks/useLanguage.js";
+import { categoryShape, projects } from "../../data/projects.js";
+import { ui } from "../../i18n/ui.js";
 import styles from "./ProjectDetail.module.css";
 
 const writeups = Object.fromEntries(
@@ -13,36 +16,53 @@ const writeups = Object.fromEntries(
 
 export default function ProjectDetail({ project }) {
   const Writeup = writeups[project.id];
-  const { lang, t, pick } = useLanguage();
+  const withLabel = ui("projects.with");
+  const team = project.team
+    ? {
+        en: `${withLabel.en} ${new Intl.ListFormat("en").format(project.team)}`,
+        ar: `${withLabel.ar} ${new Intl.ListFormat("ar").format(project.team)}`,
+      }
+    : null;
 
   return (
-    <article>
+    <article className={styles.detail}>
       <header className={styles.header}>
-        <p className={styles.kicker}>{t.projects.tabs[project.category]}</p>
-        <h2 className={styles.title}>{pick(project.title)}</h2>
-        {project.team ? (
-          <p className={styles.team}>
-            {t.projects.with} {new Intl.ListFormat(lang).format(project.team)}
-          </p>
+        <p className={styles.kind}>
+          <ShapeMark shape={categoryShape[project.category]} filled />
+          <Bi text={ui(`projects.tabs.${project.category}`)} />
+        </p>
+        <Pair as="h2" cell="span" className={styles.title} text={project.title}>
+          {(title) => title}
+        </Pair>
+        {team ? (
+          <Pair text={team} className={styles.team}>
+            {(line) => <p>{line}</p>}
+          </Pair>
         ) : null}
         <TagList tags={project.tags} />
-        <div className={styles.links}>
-          {project.links.map((link) => (
-            <LinkButton key={link.href} href={link.href}>
-              {t.links[link.label] ?? link.label}
-            </LinkButton>
-          ))}
-        </div>
+        {project.links.length ? (
+          <div className={styles.links}>
+            {project.links.map((link) => (
+              <LinkButton key={link.href} href={link.href}>
+                <Bi text={ui(["links", link.label], link.label)} />
+              </LinkButton>
+            ))}
+          </div>
+        ) : null}
       </header>
 
       {Writeup ? (
-        <Suspense fallback={<p className={styles.loading}>{t.projects.loading}</p>}>
+        <Suspense
+          fallback={
+            <Bi as="p" className={styles.loading} text={ui("projects.loading")} />
+          }
+        >
           <Writeup />
         </Suspense>
       ) : (
         <>
           <img className={styles.image} src={project.image} alt="" />
-          <p className={styles.summary}>{pick(project.summary)}</p>
+          <Pair text={project.summary}>{(summary) => <p>{summary}</p>}</Pair>
         </>
       )}
     </article>

@@ -1,0 +1,57 @@
+.code {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  margin: 0;
+  /* Lines up with the page's content column. */
+  padding: calc(var(--nav-height) + var(--space-m)) calc((100% - var(--content-width)) / 2)
+    var(--space-m);
+  font-family: var(--font-code);
+  font-size: var(--step-0);
+  line-height: 1.7;
+  color: var(--code-faint);
+  white-space: pre-wrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.line {
+  display: block;
+  min-height: 1.7em;
+}
+
+.comment {
+  color: var(--code-comment);
+}
+
+.ar {
+  font-family: var(--font-arabic);
+}
+
+.caret {
+  display: inline-block;
+  width: 0.6ch;
+  height: 1.1em;
+  margin-inline-start: 0.1ch;
+  vertical-align: -0.2em;
+  background: var(--accent);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 40em) {
+  .code {
+    font-size: var(--step--1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret {
+    animation: none;
+  }
+}

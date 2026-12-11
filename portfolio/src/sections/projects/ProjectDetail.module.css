@@ -1,15 +1,20 @@
 .header {
   display: grid;
   gap: var(--space-xs);
-  margin-bottom: var(--space-l);
+  margin-block-end: var(--space-xl);
 }
 
-.kicker {
-  composes: kicker from "../../components/Section.module.css";
+.kind {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
   margin: 0;
+  font-size: var(--step--1);
+  color: var(--fg-muted);
 }
 
 .title {
+  margin: 0;
   font-size: var(--step-3);
 }
 
@@ -24,21 +29,12 @@
   gap: var(--space-2xs);
 }
 
-.links {
-  margin-top: var(--space-2xs);
-}
-
 .image {
   width: 100%;
+  margin-block-end: var(--space-m);
   border-radius: var(--radius);
-  margin-bottom: var(--space-m);
-}
-
-.summary {
-  font-size: var(--step-1);
 }
 
 .loading {
-  font-family: var(--font-mono);
   color: var(--fg-muted);
 }

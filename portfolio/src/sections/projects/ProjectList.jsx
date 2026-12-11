@@ -1,19 +1,14 @@
-import { memo, useRef } from "react";
-import useActiveId from "../../hooks/useActiveId.js";
-import ProjectRow from "./ProjectRow.jsx";
+import ProjectCard from "./ProjectCard.jsx";
 import styles from "./ProjectList.module.css";
 
-function ProjectList({ projects, onActiveChange }) {
-  const listRef = useRef(null);
-  useActiveId(listRef, onActiveChange);
-
+export default function ProjectList({ id, projects }) {
   return (
-    <ol ref={listRef} className={styles.list}>
-      {projects.map((project) => (
-        <ProjectRow key={project.id} project={project} />
-      ))}
-    </ol>
+    <div id={`panel-${id}`} role="tabpanel" aria-labelledby={`tab-${id}`}>
+      <ul className={styles.grid}>
+        {projects.map((project) => (
+          <ProjectCard key={project.id} project={project} />
+        ))}
+      </ul>
+    </div>
   );
 }
-
-export default memo(ProjectList);

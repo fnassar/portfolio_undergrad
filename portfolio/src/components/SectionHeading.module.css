@@ -1,0 +1,27 @@
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-s);
+  margin-block-end: var(--space-xl);
+  font-size: var(--step-4);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Inline-block gives the Latin half a measurable width for the kashida to match. */
+.side {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.rule {
+  flex: 1 1 var(--space-l);
+  border-block-start: 1px solid var(--line);
+}
+
+/* Physical on purpose: the heading is always English left, Arabic right, and a logical margin
+   would resolve in the Arabic span's own RTL direction. */
+.side:last-child {
+  margin-left: auto;
+}

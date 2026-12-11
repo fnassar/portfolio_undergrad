@@ -1,21 +1,13 @@
 .link {
   display: inline-flex;
-  gap: var(--space-3xs);
+  align-items: baseline;
+  gap: var(--space-2xs);
   padding: var(--space-2xs) var(--space-s);
-  border-block: 1px solid var(--accent);
-  border-inline: 1px solid var(--accent);
-  font-family: var(--font-mono);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
   font-size: var(--step--1);
   color: var(--fg);
   text-decoration: none;
-  clip-path: polygon(
-    0.625rem 0,
-    100% 0,
-    100% calc(100% - 0.625rem),
-    calc(100% - 0.625rem) 100%,
-    0 100%,
-    0 0.625rem
-  );
   transition:
     background 0.2s,
     color 0.2s;

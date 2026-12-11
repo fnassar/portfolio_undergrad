@@ -1,6 +1,9 @@
+import Pair from "../components/Pair.jsx";
+import { pick } from "../i18n/ui.js";
 import BulletList from "./blocks/BulletList.jsx";
 import CodeBlock from "./blocks/CodeBlock.jsx";
 import Collapsible from "./blocks/Collapsible.jsx";
+import Paragraphs from "./blocks/Paragraphs.jsx";
 import WriteupSection from "./blocks/WriteupSection.jsx";
 
 const wheelsCode = `if (rc_values[RC_CH2] > 1600) {
@@ -18,20 +21,22 @@ const statesCode = `char* theStates[] = {
   "18 stop",
 };`;
 
-export default function FifiTechnical({ t }) {
+export default function FifiTechnical({ text }) {
   return (
-    <WriteupSection title={t.techTitle}>
-      <Collapsible title={t.wheelsTitle} open>
-        <p>{t.wheels}</p>
+    <WriteupSection title={pick(text, "techTitle")}>
+      <Collapsible title={pick(text, "wheelsTitle")} open>
+        <Paragraphs items={pick(text, "wheels")} />
         <CodeBlock code={wheelsCode} />
       </Collapsible>
-      <Collapsible title={t.transmitterTitle}>
-        <p>{t.transmitter}</p>
+      <Collapsible title={pick(text, "transmitterTitle")}>
+        <Paragraphs items={pick(text, "transmitter")} />
         <CodeBlock code={statesCode} />
       </Collapsible>
-      <Collapsible title={t.receiverTitle}>
-        <p>{t.receiver}</p>
-        <BulletList items={t.receiverParts} />
+      <Collapsible title={pick(text, "receiverTitle")}>
+        <Paragraphs items={pick(text, "receiver")} />
+        <Pair text={pick(text, "receiverParts")}>
+          {(parts) => <BulletList items={parts} />}
+        </Pair>
       </Collapsible>
     </WriteupSection>
   );

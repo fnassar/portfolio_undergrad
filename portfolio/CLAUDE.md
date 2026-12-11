@@ -1,6 +1,6 @@
 # Portfolio: code standard
 
-Vite + React 19 single-page portfolio. Animation libraries: **Motion** (`motion/react`) for UI and scroll motion, **OGL** for WebGL background art.
+Vite + React 19 single-page portfolio. Animation library: **Motion** (`motion/react`). The whole app sits in `<MotionConfig reducedMotion="user">`.
 
 ## Commands
 
@@ -25,11 +25,14 @@ Vite + React 19 single-page portfolio. Animation libraries: **Motion** (`motion/
    - Ternaries for conditional JSX.
 5. **Styling.**
    - CSS Modules (`Component.module.css`) next to the component.
-   - Tokens live in `src/styles/tokens.css`.
-   - Inline `style` only for dynamic values like a project's colors.
+   - Tokens live in `src/styles/tokens.css`, and it is the **only** place colors live. Modules use the tokens (`--bg`, `--fg`, `--fg-muted`, `--accent`, `--line`, and the derived ones), never raw hex/rgb/hsl.
+   - Sizes: rem for type, spacing, radii and components; %, fr, ch, vw/dvh/svh, cqi for layout. Only 1px hairlines stay in px.
+   - Use the fluid scales: `--step--2 … --step-6` for type, `--space-3xs … --space-3xl` for spacing. No one-off clamps.
+   - Prefer intrinsic layouts (grid `auto-fill`/`minmax`, flex-wrap) and container queries. Media queries are written in `em`.
+   - Inline `style` only for truly dynamic values.
 6. **Animations and art live in `src/animations/` only.** Sections pass data in through props. They never contain animation logic.
 7. **Performance.** Follow `.claude/skills/vercel-react-best-practices` (repo root):
-   - Lazy-load write-ups and WebGL.
+   - Lazy-load write-ups.
    - Import directly from source files, never through barrel files.
    - Animate a wrapper `div`, not the `<svg>`.
    - Keep fast-changing values in Motion values or refs, not in state.
@@ -43,25 +46,47 @@ src/
   styles/       tokens.css, global.css
   data/         projects.js, experience.js, socials.js
   sections/     hero, about, projects, experience, contact
-  components/   reusable UI with no art in it (Nav, Modal, TagList, LinkButton, ExternalLink)
+  components/   reusable UI with no art in it (Nav, Modal, Section, SectionHeading, Bi, Pair, ShapeMark, TagList, LinkButton)
   writeups/     project write-ups, built from writeups/blocks/*
-  animations/   all motion and art
-  hooks/        shared hooks (useLanguage, useHashModal, useActiveId)
-  i18n/         en/ and ar/ JSON text + LanguageProvider
+  animations/   all motion and art (SiteVisuals, HydraCanvas, ScrollSettle, TextReveal, useTyping)
+  livecode/     the hero's live-coding layer: heroPatch, CodeLayer, Prompt, commands
+  hooks/        shared hooks (useHashModal, useKashida)
+  i18n/         en/ and ar/ JSON text, ui.js (ui/pick), kashida.js
 ```
 
-## Languages (English / Arabic)
+## Languages: always both, never a switch
 
-- **UI text** (nav, headings, about, contact, tag names) lives in `src/i18n/en/ui.json` and `src/i18n/ar/ui.json`. Read it with `const { t } = useLanguage()`.
-- **Project and experience text** lives in the data files as `{ en, ar }` pairs. Read it with `pick(project.title)`.
-- **Write-up text** lives in `src/i18n/{en,ar}/<writeup>.json`. The write-up component only holds layout.
+English and Arabic are shown together everywhere, as equals, like a bilingual edition. There is no language toggle and the page is never flipped to RTL.
+
+- **UI text** lives in `src/i18n/en/ui.json` and `src/i18n/ar/ui.json`. Read it as an `{ en, ar }` pair with `ui("nav.projects")`.
+- **Project and experience text** lives in the data files as `{ en, ar }` pairs.
+- **Write-up text** lives in `src/i18n/{en,ar}/<writeup>.json`. Use `pick(text, "path")` (or `pick(text, ["a", 0])`) to get a pair. The write-up component only holds layout.
+- **Rendering a pair:**
+  - `<Bi text={pair} />`: one line, "English · العربية" (shown once if both are the same).
+  - `<Pair text={pair}>{(value) => …}</Pair>`: side by side when the container is wide, English then Arabic when narrow. Use one Pair per paragraph (`Paragraphs` does this) so the two languages stay aligned.
+  - `<SectionHeading>`: "English ——— العربية" with real tatweel (kashida) stretching the Arabic, via `useKashida`.
 - **Rule:** never hard-code visible text in a component. Add it to both languages.
-- **Arabic switches the page to `dir="rtl"`.**
-  - Use logical CSS (`margin-inline-start`, `padding-inline-start`, `text-align: start`), not left/right.
-  - Use `var(--tracking)` for letter-spacing. It is 0 in Arabic, because spacing breaks the letter joins.
+- **`lang="ar"` and `dir="rtl"` go only on Arabic elements.** `Bi` and `Pair` do this for you.
+  - Use logical CSS (`margin-inline-start`, `text-align: start`) so each half lays out in its own direction.
+  - Never put letter-spacing on Arabic: it breaks the joins. `global.css` forces it to 0 on `:lang(ar)`.
+- **Fonts:** `--font-display` (Kufam) for names and headings, `--font-body` / `--font-arabic` (IBM Plex Sans / Plex Sans Arabic) for text.
+
+## Geometry
+
+- Square = code, triangle = art. `<ShapeMark shape="square|triangle" filled />` draws them, as small accent marks only (tabs, cards, the experience timeline).
+- `categoryShape` in `data/projects.js` maps a project category to its shape. `typeMarkers` in `data/experience.js` maps an experience type to its marker.
+- No decorative background art besides the Hydra background below.
+
+## Live coding
+
+- **Background:** `SiteVisuals` (in `App`) is a fixed Hydra canvas behind the whole site. Its strength follows the scroll: faint at the top, full once the hero settles, then a dimmer reading level under the sections (kept for text contrast). Sections have no background of their own.
+- **Hero:** a pinned stage over that background with the running patch typed out (`CodeLayer`), the names and a prompt. It scrolls away with the hero.
+- **Patches are trusted strings we write** (`livecode/heroPatch.js`). The same string is shown and run. Comments are `// English · العربية`, with the text from `ui.json` (`live.*`). Every patch ends in `.palette()`, which maps brightness from `--bg` to `--accent`, so the visuals never leave the palette.
+- **The prompt never evaluates input.** `livecode/commands.js` matches `name()` against a whitelist (`help`, `projects`, `experience`, `about`, `contact`). New commands go there, with their messages in both languages.
+- `hydra-synth` is imported lazily on idle and must stay out of the main chunk. It pauses with the tab; with reduced motion it draws one still frame. `vite.config.js` defines `global` for it.
+- Names travel with `ScrollSettle`: mark elements `data-settle="n"` (their order when stacked in the center). It exposes `--settle` (0 → 1) to CSS.
 
 ## Editing content
 
-- **Projects:** `src/data/projects.js` (titles and summaries are `{ en, ar }`). The `colors` list (3 hex values) tints the side shapes while that project is in view.
-- **Side shapes:** `src/animations/shapeSets.js`. Each tab (code = rectangles, art = triangles + circle) has a list of shapes with size and spin speed. Only the open tab's shapes spin with scroll.
-- **Experience:** `src/data/experience.js`.
+- **Projects:** `src/data/projects.js` (titles and summaries are `{ en, ar }`).
+- **Experience:** `src/data/experience.js` (`type` picks the timeline marker).

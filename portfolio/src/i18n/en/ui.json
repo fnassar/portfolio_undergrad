@@ -12,14 +12,25 @@
     "menu": "Menu",
     "close": "Close",
     "email": "Email",
-    "language": "عربي",
-    "languageLabel": "Switch to Arabic"
+    "skip": "Skip to content"
   },
   "hero": {
-    "cue": "Scroll to projects ↓"
+    "name": "Fatema Nassar",
+    "tagline": "Software Developer & Interactive Media Artist"
+  },
+  "live": {
+    "intro": "live-coded with Hydra",
+    "debugging": "more than I should",
+    "square": "square = code",
+    "triangle": "triangle = art",
+    "palette": "one color",
+    "prompt": "Command",
+    "hint": "type help()",
+    "help": "Try projects(), experience(), about() or contact()",
+    "unknown": "Not a command. Type help() to see the list.",
+    "going": "Going to"
   },
   "projects": {
-    "kicker": "Selected",
     "title": "Projects",
     "tabsLabel": "Project categories",
     "tabs": {
@@ -30,17 +41,17 @@
     "loading": "Loading…"
   },
   "experience": {
-    "kicker": "Click a node",
     "title": "Experience",
     "types": {
-      "projects": "Projects",
+      "projects": "Work",
       "research": "Research",
-      "assisted": "Assisted",
+      "assisted": "Assistant",
       "education": "Education"
-    }
+    },
+    "show": "Show details",
+    "hide": "Hide details"
   },
   "about": {
-    "kicker": "Hello",
     "title": "About",
     "lead": "I'm a programmer who loves problem-solving, finding ways to do things I didn't know I could, and probably likes debugging more than I should.",
     "paragraphs": [
@@ -49,7 +60,6 @@
     ]
   },
   "contact": {
-    "kicker": "Say hi",
     "title": "Let's talk",
     "copy": "Click to copy",
     "copied": "Copied ✓",
@@ -57,7 +67,7 @@
     "name": "Fatema Nassar"
   },
   "modal": {
-    "close": "Close ✕"
+    "close": "Close"
   },
   "links": {
     "GitHub": "GitHub",

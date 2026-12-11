@@ -11,7 +11,6 @@
   padding: var(--space-3xs) var(--space-xs);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  font-family: var(--font-mono);
-  font-size: var(--step--2);
+  font-size: var(--step--1);
   color: var(--fg-muted);
 }

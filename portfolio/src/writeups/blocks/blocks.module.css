@@ -7,16 +7,17 @@
   padding-bottom: var(--space-2xs);
   border-bottom: 1px solid var(--line);
   font-size: var(--step-2);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .columns {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16.25rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   gap: var(--space-s);
 }
 
 .panel {
+  height: 100%;
   padding: var(--space-s);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -25,13 +26,17 @@
 .panelTitle {
   margin-bottom: var(--space-xs);
   font-size: var(--step-1);
-  font-weight: 500;
+  font-weight: 600;
   color: var(--accent);
 }
 
 .gallery {
   display: grid;
-  grid-template-columns: repeat(var(--columns), 1fr);
+  /* About `--columns` across on a wide write-up, fewer as it narrows. */
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, calc(48rem / var(--columns))), 1fr)
+  );
   gap: var(--space-xs);
   margin: var(--space-s) 0;
 }
@@ -48,6 +53,8 @@
 }
 
 .figure figcaption {
+  display: grid;
+  gap: var(--space-3xs);
   margin-top: var(--space-3xs);
   font-size: var(--step--1);
   color: var(--fg-muted);
@@ -89,8 +96,12 @@
 .quote {
   margin: 0 0 var(--space-s);
   padding-inline-start: var(--space-s);
-  border-inline-start: 0.125rem solid var(--accent);
+  border-inline-start: 1px solid var(--accent);
   font-style: italic;
+}
+
+.quote:lang(ar) {
+  font-style: normal;
 }
 
 .collapsible {
@@ -105,8 +116,12 @@
   cursor: pointer;
 }
 
-@media (max-width: 47.5em) {
-  .gallery {
-    grid-template-columns: repeat(2, 1fr);
-  }
+.collapsible[open] summary {
+  margin-bottom: var(--space-s);
+}
+
+.subheading {
+  margin-block: var(--space-m) var(--space-2xs);
+  font-size: var(--step-1);
+  font-weight: 600;
 }

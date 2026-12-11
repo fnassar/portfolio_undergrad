@@ -1,4 +1,5 @@
-import useLanguage from "../hooks/useLanguage.js";
+import Pair from "../components/Pair.jsx";
+import { pick } from "../i18n/ui.js";
 import ar from "../i18n/ar/digitalDoodle.json";
 import en from "../i18n/en/digitalDoodle.json";
 import Columns from "./blocks/Columns.jsx";
@@ -15,42 +16,42 @@ const imageFiles = [
   "IMG_4442-768x576.png",
   "IMG_4452-768x576.png",
 ];
+const images = imageFiles.map((file, index) => ({
+  src: `${UPLOADS}/${file}`,
+  alt: en.images[index],
+}));
 const showcaseVideos = ["657146942", "657147229", "657145943"];
 
 export default function DigitalDoodle() {
-  const t = useLanguage().pick(text);
-  const images = imageFiles.map((file, index) => ({
-    src: `${UPLOADS}/${file}`,
-    alt: t.images[index],
-  }));
-
   return (
     <>
-      <p>{t.intro}</p>
+      <Paragraphs items={pick(text, "intro")} />
       <Gallery images={images} />
 
-      <WriteupSection title={t.implementationTitle}>
-        <Paragraphs items={t.implementation} />
+      <WriteupSection title={pick(text, "implementationTitle")}>
+        <Paragraphs items={pick(text, "implementation")} />
       </WriteupSection>
 
-      <WriteupSection title={t.lessonsTitle}>
-        <Columns>
-          {t.lessons.map((lesson) => (
-            <Panel key={lesson.title} title={lesson.title}>
-              <p>{lesson.text}</p>
-            </Panel>
-          ))}
-        </Columns>
+      <WriteupSection title={pick(text, "lessonsTitle")}>
+        {en.lessons.map((lesson, index) => (
+          <Pair key={lesson.title} text={pick(text, ["lessons", index])}>
+            {(entry) => (
+              <Panel title={entry.title}>
+                <p>{entry.text}</p>
+              </Panel>
+            )}
+          </Pair>
+        ))}
       </WriteupSection>
 
-      <WriteupSection title={t.showcaseTitle}>
-        <p>{t.showcase}</p>
+      <WriteupSection title={pick(text, "showcaseTitle")}>
+        <Paragraphs items={pick(text, "showcase")} />
         <Columns>
           {showcaseVideos.map((id) => (
             <VideoEmbed
               key={id}
               src={`https://player.vimeo.com/video/${id}`}
-              title={t.videoTitle}
+              title={en.videoTitle}
             />
           ))}
         </Columns>

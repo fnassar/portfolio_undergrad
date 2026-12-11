@@ -1,7 +1,7 @@
-// Each entry becomes one node in the Experience section, ordered newest first by start date.
+// Each entry is one stop on the Experience timeline, ordered newest first by start date.
 // Text fields are { en, ar } pairs; bullets is a list of pairs.
-// link is optional: makes the org name in the popup link to that URL.
-// type sets the node shape: "projects" (square), "research" (diamond), "assisted" (dashed), "education" (circle)
+// link is optional: makes the org name link to that URL.
+// type picks the timeline marker (see typeMarkers below).
 
 export const experience = [
   {
@@ -188,3 +188,11 @@ export const experience = [
     tags: ["Installation", "Fabrication"],
   },
 ];
+
+// Square = code-side work, triangle = hands-on and teaching. Filled marks the main kind of each.
+export const typeMarkers = {
+  projects: { shape: "square", filled: true },
+  research: { shape: "square", filled: false },
+  assisted: { shape: "triangle", filled: false },
+  education: { shape: "triangle", filled: true },
+};

@@ -1,6 +1,8 @@
-.list {
+/* As many columns as fit; each card is at least 17rem (or the full width on small phones). */
+.grid {
   display: grid;
-  gap: var(--space-2xl);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: var(--space-m);
   margin: 0;
   padding: 0;
   list-style: none;

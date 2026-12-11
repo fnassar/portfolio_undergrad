@@ -1,14 +1,13 @@
-import useLanguage from "../hooks/useLanguage.js";
+import { ui } from "../i18n/ui.js";
+import Bi from "./Bi.jsx";
 import styles from "./TagList.module.css";
 
 export default function TagList({ tags }) {
-  const { t } = useLanguage();
-
   return (
     <ul className={styles.list}>
       {tags.map((tag) => (
         <li key={tag} className={styles.tag}>
-          {t.tags[tag] ?? tag}
+          <Bi text={ui(["tags", tag], tag)} />
         </li>
       ))}
     </ul>

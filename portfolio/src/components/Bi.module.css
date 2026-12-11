@@ -2,15 +2,11 @@
   display: inline-flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0 0.5em;
+  column-gap: 0.45em;
 }
 
 .en::after {
   content: "·" / "";
-  margin-inline-start: 0.5em;
-  color: var(--fg-muted);
-}
-
-.ar {
-  font-size: calc(1em * var(--ar-scale));
+  margin-inline-start: 0.45em;
+  opacity: 0.6;
 }

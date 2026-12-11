@@ -1,13 +1,13 @@
 import { useState } from "react";
+import Bi from "../../components/Bi.jsx";
 import LinkButton from "../../components/LinkButton.jsx";
 import Section from "../../components/Section.jsx";
 import { email, profiles, resumeUrl } from "../../data/socials.js";
-import useLanguage from "../../hooks/useLanguage.js";
+import { ui } from "../../i18n/ui.js";
 import styles from "./Contact.module.css";
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
-  const { t } = useLanguage();
 
   async function copyEmail() {
     await navigator.clipboard.writeText(email);
@@ -15,15 +15,13 @@ export default function Contact() {
   }
 
   return (
-    <Section
-      id="contact"
-      kicker={t.contact.kicker}
-      title={t.contact.title}
-      className={styles.contactSection}
-    >
-      <button className={styles.email} onClick={copyEmail}>
+    <Section id="contact" title={ui("contact.title")} className={styles.contactSection}>
+      <button type="button" className={styles.email} onClick={copyEmail}>
         {email}
-        <span className={styles.hint}>{copied ? t.contact.copied : t.contact.copy}</span>
+        <Bi
+          className={styles.hint}
+          text={ui(copied ? "contact.copied" : "contact.copy")}
+        />
       </button>
       <div className={styles.links}>
         {profiles.map((profile) => (
@@ -31,10 +29,12 @@ export default function Contact() {
             {profile.label}
           </LinkButton>
         ))}
-        <LinkButton href={resumeUrl}>{t.contact.resume}</LinkButton>
+        <LinkButton href={resumeUrl}>
+          <Bi text={ui("contact.resume")} />
+        </LinkButton>
       </div>
       <p className={styles.footer}>
-        © {new Date().getFullYear()} {t.contact.name}
+        © {new Date().getFullYear()} <Bi text={ui("contact.name")} />
       </p>
     </Section>
   );

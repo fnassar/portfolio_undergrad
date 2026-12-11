@@ -1,77 +1,40 @@
 .tabs {
-  display: grid;
-  gap: var(--space-2xs);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-m);
+  margin-block-end: var(--space-l);
 }
 
 .tab {
-  display: grid;
-  justify-items: center;
+  display: inline-flex;
+  align-items: center;
   gap: var(--space-2xs);
-  padding: var(--space-xs);
-  border: 1px solid transparent;
+  padding: var(--space-2xs) var(--space-s);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   background: none;
+  font-size: var(--step-0);
+  color: var(--fg-muted);
   cursor: pointer;
-  transition: border-color 0.2s;
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    background 0.2s;
 }
 
 .tab:hover {
-  border-color: var(--line);
+  border-color: var(--fg-muted);
+  color: var(--fg);
 }
 
-.art {
-  width: 100%;
-  transition: width 0.4s ease;
-}
-
-.tab[aria-selected="false"] .art {
-  width: 45%;
-}
-
-.label {
-  display: flex;
-  gap: var(--space-xs);
-  font-size: var(--step-1);
-  font-weight: 500;
-  color: var(--fg-muted);
-}
-
-.tab[aria-selected="true"] .label {
+.tab[aria-selected="true"] {
+  border-color: var(--accent);
+  background: var(--accent-faint);
   color: var(--fg);
 }
 
 .count {
-  white-space: nowrap;
   font-family: var(--font-mono);
   font-size: var(--step--1);
-  letter-spacing: var(--tracking);
-  align-self: center;
-  color: var(--accent);
-}
-
-@media (max-width: 47.5em) {
-  .tabs {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .tab {
-    grid-template-columns: auto 1fr;
-    align-items: center;
-    padding: var(--space-2xs);
-  }
-
-  .art,
-  .tab[aria-selected="false"] .art {
-    width: 3.5rem;
-  }
-
-  .tab[aria-selected="false"] .art {
-    width: 2.5rem;
-  }
-
-  .label {
-    flex-direction: column;
-    gap: 0;
-    font-size: var(--step-0);
-  }
+  color: var(--fg-muted);
 }

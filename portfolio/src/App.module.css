@@ -1,0 +1,5 @@
+/* Above the fixed Hydra background (SiteVisuals). */
+.main {
+  position: relative;
+  z-index: 1;
+}
