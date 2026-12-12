@@ -3,8 +3,6 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: var(--space-3xs) var(--space-m);
-  padding-block-start: var(--space-xs);
-  border-top: 1px solid var(--line);
   font-family: var(--font-code);
   font-size: var(--step--1);
 }

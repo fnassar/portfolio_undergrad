@@ -53,9 +53,9 @@
 
   --radius: 0.25rem;
   --gutter: clamp(1rem, 0.6rem + 2vw, 3rem);
-  /* Content takes 80% of the screen width at any size or zoom level. Narrow screens (under about
-     50rem, where 80% would waste the edges) use the full width minus the gutters instead. */
-  --content-width: min(100% - 2 * var(--gutter), max(80%, 40rem));
+  /* Content takes 80% of the screen width at any size or zoom level. Phone-width screens (under about
+     37rem, where 80% would waste the edges) use the full width minus the gutters instead. */
+  --content-width: min(100% - 2 * var(--gutter), max(80%, 30rem));
   --nav-height: 3.5rem;
   --tracking: 0.08em;
   --measure: 65ch;
