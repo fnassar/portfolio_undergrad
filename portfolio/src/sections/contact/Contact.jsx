@@ -17,12 +17,14 @@ export default function Contact() {
   return (
     <Section id="contact" title={ui("contact.title")} className={styles.contactSection}>
       <div className={styles.center}>
-        <button type="button" className={styles.email} onClick={copyEmail}>
+        {/* The address opens a new email; copying is the small button under it. */}
+        <a className={styles.email} href={`mailto:${email}`} translate="no">
           {email}
-          <Bi
-            className={styles.hint}
-            text={ui(copied ? "contact.copied" : "contact.copy")}
-          />
+        </a>
+        <button type="button" className={styles.copy} onClick={copyEmail}>
+          <span aria-live="polite">
+            <Bi text={ui(copied ? "contact.copied" : "contact.copy")} />
+          </span>
         </button>
         <div className={styles.links}>
           {profiles.map((profile) => (

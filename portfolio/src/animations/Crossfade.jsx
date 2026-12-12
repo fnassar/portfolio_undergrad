@@ -1,22 +1,18 @@
-import { AnimatePresence, motion } from "motion/react";
-import styles from "./Crossfade.module.css";
+import { motion } from "motion/react";
 
-// Fades between children whenever `id` changes; the old and new share one grid cell so nothing jumps.
+// Fades in each new child when `id` changes. The old one goes at once (no exit animation), so fast
+// scrolling never stacks several children on top of each other.
 export default function Crossfade({ id, className, children }) {
   return (
-    <div className={className ? `${styles.stack} ${className}` : styles.stack}>
-      <AnimatePresence initial={false}>
-        <motion.div
-          key={id}
-          className={styles.item}
-          initial={{ opacity: 0, filter: "blur(0.5rem)" }}
-          animate={{ opacity: 1, filter: "blur(0rem)" }}
-          exit={{ opacity: 0, filter: "blur(0.5rem)" }}
-          transition={{ duration: 0.35 }}
-        >
-          {children}
-        </motion.div>
-      </AnimatePresence>
+    <div className={className}>
+      <motion.div
+        key={id}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.25 }}
+      >
+        {children}
+      </motion.div>
     </div>
   );
 }

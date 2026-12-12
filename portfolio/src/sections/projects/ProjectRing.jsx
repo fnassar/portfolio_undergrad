@@ -46,8 +46,11 @@ export default function ProjectRing() {
   const [previewed, setPreviewed] = useState(null);
   const image = previewed ?? (onScreen ? project.image : null);
 
+  // Sent once the ring settles on a project (not for every title flying past), so fast scrolling
+  // doesn't reload the background on every step.
   useEffect(() => {
-    setFeed(image);
+    const timer = setTimeout(() => setFeed(image), 180);
+    return () => clearTimeout(timer);
   }, [image, setFeed]);
 
   useEffect(() => () => setFeed(null), [setFeed]);

@@ -14,13 +14,9 @@
 }
 
 .email {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-2xs);
-  padding: 0;
-  border: 0;
-  background: none;
+  display: block;
+  color: var(--fg);
+  text-decoration: none;
   font-family: var(--font-display);
   /* As big as the section allows, while the address stays on one line on small phones. */
   font-size: clamp(var(--step-1), 7.5cqi, var(--step-6));
@@ -35,11 +31,26 @@
   color: var(--accent);
 }
 
-.hint {
-  font-family: var(--font-body);
+.copy {
+  margin-block-start: var(--space-2xs);
+  padding: var(--space-3xs) 0;
+  border: 0;
+  background: none;
+  font: inherit;
   font-size: var(--step--1);
-  font-weight: 400;
   color: var(--fg-muted);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    text-decoration-color 0.2s;
+}
+
+.copy:hover {
+  color: var(--fg);
+  text-decoration-color: var(--accent);
 }
 
 .links {
