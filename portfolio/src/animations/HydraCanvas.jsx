@@ -32,7 +32,8 @@ function paletteFunction() {
 // A new `patch` runs on the same instance, the way Hydra's own editor does; `onError` gets the message when
 // it throws (or null when it ran). It pauses with the tab (requestAnimationFrame does); with reduced motion
 // it draws one still frame.
-export default function HydraCanvas({ patch, onError }) {
+// `image`, when set, is loaded into Hydra's s0 before `patch` runs (for patches that use src(s0)).
+export default function HydraCanvas({ patch, image, onError }) {
   const canvasRef = useRef(null);
   const hydraRef = useRef(null);
   const [ready, setReady] = useState(false);
@@ -73,6 +74,7 @@ export default function HydraCanvas({ patch, onError }) {
     const hydra = hydraRef.current;
     if (!ready || !hydra) return;
     const scope = hydra.synth;
+    if (image) scope.s0.initImage(image);
     try {
       new Function(...Object.keys(scope), patch)(...Object.values(scope));
       onError?.(null);
@@ -80,7 +82,7 @@ export default function HydraCanvas({ patch, onError }) {
       onError?.(error.message);
     }
     if (reduce) hydra.tick(16);
-  }, [ready, patch, reduce, onError]);
+  }, [ready, patch, image, reduce, onError]);
 
   useEffect(() => {
     const hydra = hydraRef.current;

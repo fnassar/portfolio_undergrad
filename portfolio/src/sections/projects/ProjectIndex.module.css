@@ -1,0 +1,220 @@
+.index {
+  display: grid;
+  gap: var(--space-m);
+}
+
+.command {
+  margin: 0;
+  font-family: var(--font-code);
+  color: var(--fg-muted);
+}
+
+.prompt {
+  color: var(--accent);
+}
+
+/* The folder line folds its listing open and shut; ▸ turns to ▾ when open. */
+.folder {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2xs) var(--space-s);
+  padding-block: var(--space-2xs);
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+}
+
+.folder::-webkit-details-marker {
+  display: none;
+}
+
+.folder::before {
+  content: "▸" / "";
+  color: var(--accent);
+  transition: rotate 0.2s;
+}
+
+.folderBlock[open] > .folder::before {
+  rotate: 90deg;
+}
+
+.path {
+  color: var(--accent);
+}
+
+.count {
+  color: var(--fg-muted);
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.item {
+  border-bottom: 1px solid var(--line);
+  transition: background 0.2s;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: auto auto 1fr 1fr;
+  align-items: baseline;
+  gap: var(--space-s);
+  width: 100%;
+  padding: var(--space-xs) var(--space-2xs);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.number {
+  font-family: var(--font-code);
+  color: var(--fg-muted);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 600;
+  line-height: 1.25;
+  transition: color 0.2s;
+}
+
+.ar {
+  text-align: start;
+}
+
+/* Open when tapped, while a mouse points at it, or while keyboard focus is inside it (keyboard only:
+   a tapped button keeps focus, and that must not hold the row open). */
+.preview {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.35s ease,
+    visibility 0.35s;
+}
+
+.item[data-open="true"],
+.item:has(:focus-visible) {
+  background: var(--bg-glass);
+}
+
+.item[data-open="true"] .preview,
+.item:has(:focus-visible) .preview {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.item[data-open="true"] .title,
+.item:has(:focus-visible) .title {
+  color: var(--accent);
+}
+
+@media (hover: hover) {
+  .item:hover {
+    background: var(--bg-glass);
+  }
+
+  .item:hover .preview {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+
+  .item:hover .title {
+    color: var(--accent);
+  }
+}
+
+.previewInner {
+  display: grid;
+  grid-template-columns: minmax(0, 14rem) 1fr 1fr;
+  align-items: start;
+  gap: var(--space-s) var(--space-m);
+  min-height: 0;
+  overflow: hidden;
+  padding-inline: var(--space-2xs);
+}
+
+.item[data-open="true"] .previewInner,
+.item:has(:focus-visible) .previewInner {
+  padding-block-end: var(--space-s);
+}
+
+@media (hover: hover) {
+  .item:hover .previewInner {
+    padding-block-end: var(--space-s);
+  }
+}
+
+.thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.summary {
+  margin: 0;
+  font-size: var(--step--1);
+  color: var(--fg-muted);
+}
+
+.extra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+  grid-column: 2 / -1;
+}
+
+.open {
+  padding: var(--space-2xs) var(--space-s);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  color: var(--fg);
+  font-size: var(--step--1);
+  text-decoration: none;
+}
+
+.open:is(:hover, :focus-visible) {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+@container (max-width: 44rem) {
+  .row {
+    grid-template-columns: auto auto 1fr;
+  }
+
+  .row .ar {
+    grid-column: 3;
+  }
+
+  .title {
+    font-size: var(--step-1);
+  }
+
+  .previewInner {
+    grid-template-columns: 1fr;
+  }
+
+  .extra {
+    grid-column: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preview,
+  .folder::before {
+    transition: none;
+  }
+}

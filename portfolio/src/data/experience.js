@@ -190,9 +190,11 @@ export const experience = [
 ];
 
 // Square = code-side work, triangle = hands-on and teaching. Filled marks the main kind of each.
+// Markers are outlines (the timeline fills them on hover): a square family and a triangle family,
+// single or double.
 export const typeMarkers = {
-  projects: { shape: "square", filled: true },
-  research: { shape: "square", filled: false },
-  assisted: { shape: "triangle", filled: false },
-  education: { shape: "triangle", filled: true },
+  projects: { shape: "square" },
+  research: { shape: "square", double: true },
+  assisted: { shape: "triangle" },
+  education: { shape: "triangle", double: true },
 };

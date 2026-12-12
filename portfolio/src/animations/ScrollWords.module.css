@@ -1,0 +1,5 @@
+.words {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0 0.28em;
+}

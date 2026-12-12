@@ -69,12 +69,20 @@ English and Arabic are shown together everywhere, as equals, like a bilingual ed
 - **`lang="ar"` and `dir="rtl"` go only on Arabic elements.** `Bi` and `Pair` do this for you.
   - Use logical CSS (`margin-inline-start`, `text-align: start`) so each half lays out in its own direction.
   - Never put letter-spacing on Arabic: it breaks the joins. `global.css` forces it to 0 on `:lang(ar)`.
-- **Fonts:** `--font-display` (Kufam) for names and headings, `--font-body` / `--font-arabic` (IBM Plex Sans / Plex Sans Arabic) for text.
+- **Fonts:** `--font-display` (Kufam) for names and headings. `--font-body`, `--font-mono` and `--font-code` are Ubuntu Sans Mono (the Linux terminal face) for text and code; Arabic falls through to `--font-arabic` (IBM Plex Sans Arabic).
 
 ## Geometry
 
-- Square = code, triangle = art. `<ShapeMark shape="square|triangle" filled />` draws them, as small accent marks only (tabs, cards, the experience timeline).
-- `categoryShape` in `data/projects.js` maps a project category to its shape. `typeMarkers` in `data/experience.js` maps an experience type to its marker.
+- Square = code, triangle = art. `<ShapeMark shape="square|triangle" filled double />` draws them, as small accent marks only (tabs, the project index, the experience timeline). `double` adds a smaller copy inside.
+- `categoryShape` in `data/projects.js` maps a project category to its shape. `typeMarkers` in `data/experience.js` maps an experience type to its marker (square or triangle, single or double). Timeline markers are outlines that turn slowly (`animations/Spin.jsx`) and fill only while their job is hovered or focused.
+
+## Sections
+
+- **Order:** hero, About, Projects, Experience, Contact (the nav and the prompt's commands follow it).
+- **About:** fits one screen. The lead is a statement lit word by word on scroll (`animations/ScrollWords.jsx`), English and Arabic side by side; the other paragraphs are `//` comments in an `about.js` frame.
+- **Projects:** three layouts are being compared (`?projects=list|columns|ring`, switcher shown in dev): an `ls`-style list with hover/focus previews (`ProjectIndex`), code and art columns pinned while the page scrolls through them (`ProjectColumns`, `animations/useScrollIndex.js`), and mirrored English/Arabic title drums (`ProjectRing`, `animations/TitleRing.jsx`). Scrolling is always native, never captured. Pointing at or focusing a project feeds its image into the Hydra background (`useProjectFeed`, `livecode/projectPatch.js`). Delete the unused layouts and `LayoutSwitcher` once one is chosen.
+- **Experience:** mirrored columns, each language with its own spine on its starting edge and its own "Show details" button (both open the same entry).
+- **Contact:** a full screen.
 - No decorative background art besides the Hydra background below.
 
 ## Live coding

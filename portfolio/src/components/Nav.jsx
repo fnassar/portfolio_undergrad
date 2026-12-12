@@ -6,7 +6,7 @@ import ExternalLink from "./ExternalLink.jsx";
 import Icon from "./Icon.jsx";
 import styles from "./Nav.module.css";
 
-const sectionIds = ["projects", "experience", "about", "contact"];
+const sectionIds = ["about", "projects", "experience", "contact"];
 const iconLinks = [
   { label: ui("nav.email").en, href: `mailto:${email}`, icon: "mail" },
   ...profiles,

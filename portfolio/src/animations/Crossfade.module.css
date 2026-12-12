@@ -1,0 +1,8 @@
+.stack {
+  display: grid;
+}
+
+.item {
+  grid-area: 1 / 1;
+  min-width: 0;
+}

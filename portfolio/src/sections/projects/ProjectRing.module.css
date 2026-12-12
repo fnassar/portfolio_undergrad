@@ -1,0 +1,40 @@
+.track {
+  min-height: calc(var(--count) * 35svh);
+}
+
+.pinned {
+  position: sticky;
+  inset-block-start: var(--nav-height);
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 1.1fr) 1fr;
+  align-items: center;
+  gap: var(--space-l);
+  height: calc(100svh - var(--nav-height));
+  padding-block: var(--space-s);
+}
+
+.pinned > :first-child,
+.pinned > :last-child {
+  height: 100%;
+}
+
+.center {
+  align-self: center;
+}
+
+@container (max-width: 56rem) {
+  .pinned {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .center {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .pinned > :first-child,
+  .pinned > :last-child {
+    grid-row: 2;
+  }
+}

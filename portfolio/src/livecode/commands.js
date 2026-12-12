@@ -2,7 +2,7 @@ import { ui } from "../i18n/ui.js";
 
 // The only things the prompt can do. Input is matched against `name()` and looked up here;
 // it is never evaluated. (Free-form code is only run from the editor that `edit()` opens.)
-const sections = ["projects", "experience", "about", "contact"];
+const sections = ["about", "projects", "experience", "contact"];
 const pattern = /^\s*([a-z]+)\s*\(\s*\)\s*;?\s*$/i;
 
 export function runCommand(input) {

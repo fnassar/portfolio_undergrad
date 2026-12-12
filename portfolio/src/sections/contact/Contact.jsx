@@ -16,22 +16,24 @@ export default function Contact() {
 
   return (
     <Section id="contact" title={ui("contact.title")} className={styles.contactSection}>
-      <button type="button" className={styles.email} onClick={copyEmail}>
-        {email}
-        <Bi
-          className={styles.hint}
-          text={ui(copied ? "contact.copied" : "contact.copy")}
-        />
-      </button>
-      <div className={styles.links}>
-        {profiles.map((profile) => (
-          <LinkButton key={profile.label} href={profile.href}>
-            {profile.label}
+      <div className={styles.center}>
+        <button type="button" className={styles.email} onClick={copyEmail}>
+          {email}
+          <Bi
+            className={styles.hint}
+            text={ui(copied ? "contact.copied" : "contact.copy")}
+          />
+        </button>
+        <div className={styles.links}>
+          {profiles.map((profile) => (
+            <LinkButton key={profile.label} href={profile.href}>
+              {profile.label}
+            </LinkButton>
+          ))}
+          <LinkButton href={resumeUrl}>
+            <Bi text={ui("contact.resume")} />
           </LinkButton>
-        ))}
-        <LinkButton href={resumeUrl}>
-          <Bi text={ui("contact.resume")} />
-        </LinkButton>
+        </div>
       </div>
       <p className={styles.footer}>
         © {new Date().getFullYear()} <Bi text={ui("contact.name")} />

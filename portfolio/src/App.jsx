@@ -8,6 +8,8 @@ import Nav from "./components/Nav.jsx";
 import { ui } from "./i18n/ui.js";
 import editorStyles from "./livecode/Editor.module.css";
 import { heroPatch } from "./livecode/heroPatch.js";
+import { projectPatch } from "./livecode/projectPatch.js";
+import { VisualFeed } from "./livecode/VisualFeed.js";
 import About from "./sections/about/About.jsx";
 import Contact from "./sections/contact/Contact.jsx";
 import ExperienceSection from "./sections/experience/ExperienceSection.jsx";
@@ -26,24 +28,33 @@ export default function App() {
   // The browser's Back button closes the editor, like its own Go back button.
   const [editing, openEditor, closeEditor] = useHistoryScreen("editor");
   const [error, setError] = useState(null);
+  // A project image fed into the background while a project is hovered or focused.
+  const [feed, setFeed] = useState(null);
 
   return (
     <MotionConfig reducedMotion="user">
       <a className="skip-link" href="#main">
         <Bi text={ui("nav.skip")} />
       </a>
-      <SiteVisuals patch={live.run} full={editing} onError={setError} />
+      <SiteVisuals
+        patch={feed ? projectPatch : live.run}
+        image={feed}
+        full={editing}
+        onError={setError}
+      />
       <Nav />
       <main
         id="main"
         inert={editing}
         className={editing ? `${styles.main} ${styles.away}` : styles.main}
       >
-        <Hero code={live.source} onEdit={openEditor} />
-        <ProjectsSection />
-        <ExperienceSection />
-        <About />
-        <Contact />
+        <VisualFeed value={setFeed}>
+          <Hero code={live.source} onEdit={openEditor} />
+          <About />
+          <ProjectsSection />
+          <ExperienceSection />
+          <Contact />
+        </VisualFeed>
       </main>
       <ScreenTransition
         open={editing}

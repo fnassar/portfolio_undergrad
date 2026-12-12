@@ -1,5 +1,16 @@
+/* A full screen of its own: heading at the top, the address in the middle, the footer on the
+   bottom edge. */
 .contactSection {
-  padding-block-end: var(--space-xl);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100svh;
+  padding-block: var(--space-3xl) var(--space-m);
+}
+
+.center {
+  display: grid;
+  align-content: center;
+  justify-items: start;
 }
 
 .email {
@@ -11,8 +22,8 @@
   border: 0;
   background: none;
   font-family: var(--font-display);
-  /* Shrinks with the section so the address stays on one line on small phones. */
-  font-size: clamp(var(--step-1), 7.5cqi, var(--step-4));
+  /* As big as the section allows, while the address stays on one line on small phones. */
+  font-size: clamp(var(--step-1), 7.5cqi, var(--step-6));
   font-weight: 500;
   overflow-wrap: anywhere;
   text-align: start;
@@ -39,7 +50,7 @@
 }
 
 .footer {
-  margin-block-start: var(--space-2xl);
+  margin: 0;
   font-size: var(--step--1);
   color: var(--fg-muted);
 }

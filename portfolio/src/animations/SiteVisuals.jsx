@@ -14,15 +14,16 @@ function rise(screens, reduce) {
   return READING;
 }
 
-// `full` holds it at full strength (while the code editor is open). `onError` is passed to HydraCanvas.
-export default function SiteVisuals({ patch, full, onError }) {
+// `full` holds it at full strength (while the code editor is open). `image` and `onError` are passed
+// to HydraCanvas.
+export default function SiteVisuals({ patch, image, full, onError }) {
   const reduce = useReducedMotion();
   const { scrollY } = useScroll();
   const level = useTransform(scrollY, (y) => rise(y / window.innerHeight, reduce));
 
   return (
     <motion.div className={styles.visuals} style={{ "--rise": full ? 1 : level }}>
-      <HydraCanvas patch={patch} onError={onError} />
+      <HydraCanvas patch={patch} image={image} onError={onError} />
     </motion.div>
   );
 }

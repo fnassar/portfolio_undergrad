@@ -1,0 +1,55 @@
+.viewport {
+  --ring-radius: 11rem;
+  height: 100%;
+  overflow: hidden;
+  perspective: 90rem;
+  /* Seen from its own starting edge (left for English, right for Arabic), so titles that come
+     forward grow inward instead of past the edge. */
+  perspective-origin: 0 50%;
+  mask-image: linear-gradient(transparent, black 30%, black 70%, transparent);
+}
+
+.drum {
+  position: relative;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform-style: preserve-3d;
+}
+
+.face {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 50%;
+  translate: 0 -50%;
+  transform: rotateX(var(--angle)) translateZ(var(--ring-radius));
+  backface-visibility: hidden;
+}
+
+.title {
+  width: 100%;
+  padding: var(--space-3xs) 0;
+  border: 0;
+  background: none;
+  color: var(--fg-muted);
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: start;
+  cursor: pointer;
+  opacity: 0.45;
+  transition:
+    color 0.3s,
+    opacity 0.3s;
+}
+
+.face[data-active="true"] .title {
+  color: var(--fg);
+  opacity: 1;
+}
+
+.viewport[data-lang="ar"] {
+  perspective-origin: 100% 50%;
+}

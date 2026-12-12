@@ -1,0 +1,41 @@
+import Bi from "../../components/Bi.jsx";
+import ShapeMark from "../../components/ShapeMark.jsx";
+import { categoryShape, projectsByCategory } from "../../data/projects.js";
+import useProjectFeed from "../../hooks/useProjectFeed.js";
+import { ui } from "../../i18n/ui.js";
+import styles from "./ProjectIndex.module.css";
+import ProjectRow from "./ProjectRow.jsx";
+
+const categories = ["code", "art"];
+
+// The projects as the output of `ls`: one folder per category, each folding open and shut.
+export default function ProjectIndex() {
+  const feed = useProjectFeed();
+  return (
+    <div className={styles.index}>
+      <p className={styles.command} aria-hidden="true">
+        <span className={styles.prompt}>~/projects $</span> ls ./code ./art
+      </p>
+      {categories.map((category) => (
+        <details key={category} className={styles.folderBlock} open>
+          <summary className={styles.folder}>
+            <ShapeMark shape={categoryShape[category]} filled />
+            <span className={styles.path}>./{category}/</span>
+            <Bi text={ui(`projects.tabs.${category}`)} />
+            <span className={styles.count}>{projectsByCategory[category].length}</span>
+          </summary>
+          <ol className={styles.rows}>
+            {projectsByCategory[category].map((project, index) => (
+              <ProjectRow
+                key={project.id}
+                project={project}
+                number={index + 1}
+                feed={feed(project)}
+              />
+            ))}
+          </ol>
+        </details>
+      ))}
+    </div>
+  );
+}

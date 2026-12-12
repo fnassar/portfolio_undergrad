@@ -1,22 +1,50 @@
-/* The spine runs down the inline-start edge; each marker sits on it. */
+/* Two mirrored columns. Each side's spine runs down its starting edge (left for English, right
+   for Arabic, through logical properties), broken around its marker. */
 .item {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: var(--space-m) var(--space-2xl);
+}
+
+.side {
+  --mark-size: 1.6rem;
   position: relative;
   padding-inline-start: var(--space-l);
   padding-block-end: var(--space-xl);
-  border-inline-start: 1px solid var(--line);
+  text-align: start;
 }
 
-.item:last-child {
+.side::before {
+  content: "";
+  position: absolute;
+  inset-block: calc(var(--mark-size) + var(--space-2xs)) 0;
+  inset-inline-start: 0;
+  width: 1px;
+  background: var(--line);
+}
+
+.item:last-child .side {
   padding-block-end: 0;
 }
 
 .mark {
   position: absolute;
-  inset-block-start: 0.3em;
-  inset-inline-start: 0;
-  translate: -50% 0;
-  font-size: var(--step-1);
-  background: var(--bg);
+  inset-block-start: 0;
+  inset-inline-start: calc(var(--mark-size) / -2);
+  display: grid;
+  place-items: center;
+  width: var(--mark-size);
+  height: var(--mark-size);
+  font-size: var(--mark-size);
+}
+
+.mark svg :is(rect, polygon) {
+  transition: fill 0.3s;
+}
+
+/* Hovering (or tabbing into) a job fills its markers on both sides. */
+.item:is(:hover, :focus-within) .mark svg :is(rect, polygon) {
+  fill: currentColor;
 }
 
 .meta {
@@ -63,6 +91,7 @@
   padding: var(--space-3xs) 0;
   border: 0;
   background: none;
+  font: inherit;
   font-size: var(--step--1);
   color: var(--fg-muted);
   cursor: pointer;

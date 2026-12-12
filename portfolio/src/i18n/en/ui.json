@@ -29,7 +29,8 @@
     "help": "Try projects(), experience(), about(), contact() or edit() to change the visuals",
     "unknown": "Not a command. Type help() to see the list.",
     "going": "Going to",
-    "edit": "Opening the editor"
+    "edit": "Opening the editor",
+    "feed": "this project's image, through the site's palette"
   },
   "editor": {
     "title": "Edit the code",
@@ -59,13 +60,15 @@
   },
   "projects": {
     "title": "Projects",
-    "tabsLabel": "Project categories",
     "tabs": {
       "code": "Code",
       "art": "Art"
     },
     "with": "With",
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "open": "Read more",
+    "more": "Show project",
+    "less": "Hide project"
   },
   "experience": {
     "title": "Experience",
@@ -84,7 +87,8 @@
     "paragraphs": [
       "I also have an inner artist I can't seem to suppress. Interactive media became my outlet for that side: a way to create and express the parts of me that a program with a fixed expected output can't show.",
       "What I want next is to break problems apart with people who learn from each other, pick up new tools and build new connections along the way."
-    ]
+    ],
+    "file": "about.js"
   },
   "contact": {
     "title": "Let's talk",
