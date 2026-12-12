@@ -33,16 +33,18 @@ export default function App() {
         <Bi text={ui("nav.skip")} />
       </a>
       <SiteVisuals patch={live.run} full={editing} onError={setError} />
-      <div className={editing ? `${styles.page} ${styles.away}` : styles.page}>
-        <Nav />
-        <main id="main" className={styles.main}>
-          <Hero code={live.source} onEdit={openEditor} />
-          <ProjectsSection />
-          <ExperienceSection />
-          <About />
-          <Contact />
-        </main>
-      </div>
+      <Nav />
+      <main
+        id="main"
+        inert={editing}
+        className={editing ? `${styles.main} ${styles.away}` : styles.main}
+      >
+        <Hero code={live.source} onEdit={openEditor} />
+        <ProjectsSection />
+        <ExperienceSection />
+        <About />
+        <Contact />
+      </main>
       <ScreenTransition
         open={editing}
         label={`${editorTitle.en} · ${editorTitle.ar}`}

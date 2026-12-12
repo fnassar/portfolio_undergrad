@@ -31,12 +31,16 @@ export default function ScrollSettle({ target, className, children }) {
       items.forEach((item) => (item.style.translate = "none"));
       const rects = items.map((item) => item.getBoundingClientRect());
       const gap = parseFloat(getComputedStyle(ref.current).fontSize) * 0.75;
-      const total = rects.reduce((sum, rect) => sum + rect.height, 0) + gap * (rects.length - 1);
+      const total =
+        rects.reduce((sum, rect) => sum + rect.height, 0) + gap * (rects.length - 1);
       // Centered in this element (the pinned stage), wherever the page is scrolled to.
       const box = ref.current.getBoundingClientRect();
       let top = box.top + (box.height - total) / 2;
       offsets = rects.map((rect) => {
-        const offset = [box.left + (box.width - rect.width) / 2 - rect.left, top - rect.top];
+        const offset = [
+          box.left + (box.width - rect.width) / 2 - rect.left,
+          top - rect.top,
+        ];
         top += rect.height + gap;
         return offset;
       });

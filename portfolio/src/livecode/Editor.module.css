@@ -1,8 +1,11 @@
-/* The <dialog> itself: the whole screen, see-through to the visuals behind. */
+/* The <dialog> itself: the whole screen under the site nav, see-through to the visuals behind. */
 .screen {
-  width: 100%;
+  position: fixed;
+  inset: var(--nav-height) 0 0;
+  z-index: 15;
+  width: auto;
   max-width: none;
-  height: 100%;
+  height: auto;
   max-height: none;
   margin: 0;
   padding: 0;
@@ -11,26 +14,23 @@
   color: var(--fg);
 }
 
-.screen::backdrop {
-  background: transparent;
-}
-
 .editor {
+  position: relative;
   display: grid;
   grid-template-rows: auto 1fr auto;
   gap: var(--space-s);
   width: var(--content-width);
   height: 100%;
   margin-inline: auto;
-  padding-block: var(--space-m);
+  padding-block: var(--space-s) var(--space-m);
 }
 
 .top {
   display: flex;
   flex-wrap: wrap;
-  align-items: start;
+  align-items: center;
   justify-content: space-between;
-  gap: var(--space-s);
+  gap: var(--space-2xs) var(--space-s);
 }
 
 .title {
@@ -39,13 +39,34 @@
 }
 
 .corner {
+  position: relative;
+  z-index: 1;
+  font-size: var(--step--1);
+}
+
+.summary {
+  padding: var(--space-3xs) var(--space-xs);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-glass);
+  color: var(--fg-muted);
+  cursor: pointer;
+}
+
+/* Floats over the code under its toggle. */
+.panel {
+  position: absolute;
+  inset-block-start: calc(100% + var(--space-3xs));
+  inset-inline-end: 0;
   display: grid;
   gap: var(--space-xs);
+  width: max-content;
+  max-width: min(36rem, 100vw - 2 * var(--gutter));
   padding: var(--space-xs) var(--space-s);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--bg-glass);
-  font-size: var(--step--1);
+  backdrop-filter: blur(0.5rem);
 }
 
 .keys {
@@ -103,14 +124,16 @@
   border-color: var(--accent);
 }
 
-/* Ctrl + Shift + H: only the visuals (and the caret) are left. */
+/* Ctrl + Shift + H: only the visuals (and the caret) are left. Transparent rather than hidden, so the
+   editor keeps focus and you can keep typing blind, as in Hydra. */
 .hidden {
   border-color: transparent;
 }
 
 .hidden :global(.cm-content),
-.hidden :global(.cm-gutters) {
-  visibility: hidden;
+.hidden :global(.cm-gutters),
+.hidden :global(.cm-activeLine) {
+  opacity: 0;
 }
 
 .bottom {

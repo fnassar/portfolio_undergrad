@@ -44,7 +44,7 @@
     "back": "Go back",
     "running": "Running. Go back to keep it as the background.",
     "error": "Error",
-    "hidden": "Code hidden. Press Ctrl + Shift + H to show it.",
+    "hidden": "Code hidden. Press {hide} to show it.",
     "refs": "Hydra references",
     "api": "Functions",
     "docs": "Docs",
@@ -52,9 +52,10 @@
     "format": "format code",
     "comment": "comment line",
     "search": "find",
-    "tabHint": "Tab indents. Press Esc to go back, or Ctrl + M (Shift + Option + M on a Mac) to let Tab move focus.",
+    "tabHint": "Tab indents. Press Esc to go back, or {focus} to let Tab move focus.",
     "formatError": "Can't format yet, the code has a syntax error",
-    "formatButton": "Format"
+    "formatButton": "Format",
+    "panel": "Keys and references"
   },
   "projects": {
     "title": "Projects",

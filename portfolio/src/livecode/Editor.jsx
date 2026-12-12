@@ -1,8 +1,8 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Bi from "../components/Bi.jsx";
 import { ui } from "../i18n/ui.js";
 import CodeEditor from "./CodeEditor.jsx";
-import { codeToRun, matchKey } from "./editorRun.js";
+import { codeToRun, matchKey, withKeys } from "./editorRun.js";
 import EditorKeys from "./EditorKeys.jsx";
 import { formatCode } from "./formatCode.js";
 import { heroPatch } from "./heroPatch.js";
@@ -10,13 +10,13 @@ import styles from "./Editor.module.css";
 
 const errorLabel = ui("editor.error");
 const label = ui("editor.label");
-const tabHint = ui("editor.tabHint");
+const tabHint = withKeys(ui("editor.tabHint"));
 
 function status(error, formatFailed, hidden, ran) {
   if (error)
     return { en: `${errorLabel.en}: ${error}`, ar: `${errorLabel.ar}: ${error}` };
   if (formatFailed) return ui("editor.formatError");
-  if (hidden) return ui("editor.hidden");
+  if (hidden) return withKeys(ui("editor.hidden"));
   return ran ? ui("editor.running") : null;
 }
 
@@ -45,8 +45,7 @@ export default function Editor({ draft, onDraft, onRun, error, onBack }) {
     }
   };
 
-  // Capture phase: these keys are handled before CodeMirror (or a button) sees them.
-  const onKeyDownCapture = (event) => {
+  const onKey = (event) => {
     const action = matchKey(event);
     if (!action) return;
     event.preventDefault();
@@ -56,9 +55,20 @@ export default function Editor({ draft, onDraft, onRun, error, onBack }) {
     else run(action);
   };
 
+  // Listened for on the whole window, in the capture phase, so the keys work wherever focus is on this
+  // screen and are handled before CodeMirror (or a button) sees them. The page behind is inert.
+  const keyRef = useRef(onKey);
+  useEffect(() => {
+    keyRef.current = onKey;
+  });
+  useEffect(() => {
+    const listener = (event) => keyRef.current(event);
+    window.addEventListener("keydown", listener, true);
+    return () => window.removeEventListener("keydown", listener, true);
+  }, []);
+
   return (
-    // The keys listen on the whole screen; the controls inside it are the real interactive elements.
-    <div className={styles.editor} onKeyDownCapture={onKeyDownCapture}>
+    <div className={styles.editor}>
       <header className={styles.top}>
         <h2 className={styles.title}>
           <Bi text={ui("editor.title")} />

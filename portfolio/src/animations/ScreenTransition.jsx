@@ -1,7 +1,7 @@
 import { AnimatePresence } from "motion/react";
-import ModalScreen from "./ModalScreen.jsx";
+import OverlayScreen from "./OverlayScreen.jsx";
 
-// Shows a ModalScreen while `open`, keeping it mounted through its closing wipe.
+// Shows a OverlayScreen while `open`, keeping it mounted through its closing wipe.
 export default function ScreenTransition({ open, ...props }) {
-  return <AnimatePresence>{open ? <ModalScreen {...props} /> : null}</AnimatePresence>;
+  return <AnimatePresence>{open ? <OverlayScreen {...props} /> : null}</AnimatePresence>;
 }

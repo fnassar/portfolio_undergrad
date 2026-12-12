@@ -19,9 +19,23 @@ export function codeToRun(text, cursor, mode) {
   return [...context, ...lines.slice(start, end + 1)].join("\n");
 }
 
-const mac = /Mac|iPhone|iPad/.test(navigator.platform);
+// Key names as this visitor's keyboard prints them: ⌘ and ⌥ on Apple devices, Ctrl and Alt elsewhere.
+const mac = /mac|iphone|ipad/i.test(
+  navigator.userAgentData?.platform ?? navigator.platform,
+);
 const mod = mac ? "⌘" : "Ctrl";
 const alt = mac ? "⌥" : "Alt";
+const shortcuts = {
+  hide: `${mod} + Shift + H`,
+  focus: mac ? `Shift + ${alt} + M` : "Ctrl + M",
+};
+
+// Fills the {hide} and {focus} placeholders in an { en, ar } message with this platform's keys.
+export function withKeys(text) {
+  const fill = (value) =>
+    value.replace(/\{(\w+)\}/g, (match, name) => shortcuts[name] ?? match);
+  return { en: fill(text.en), ar: fill(text.ar) };
+}
 
 // The keys listed in the editor's corner: Hydra's own (https://hydra.ojack.xyz), then the usual code
 // editor ones. Ctrl is ⌘ on a Mac.

@@ -4,8 +4,12 @@ import styles from "./HydraCanvas.module.css";
 
 // A token color as 0–1 RGB, read through a canvas so any CSS color (hex, color-mix) works.
 function tokenRgb(name) {
-  const context = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
-  context.fillStyle = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const context = document
+    .createElement("canvas")
+    .getContext("2d", { willReadFrequently: true });
+  context.fillStyle = getComputedStyle(document.documentElement)
+    .getPropertyValue(name)
+    .trim();
   context.fillRect(0, 0, 1, 1);
   const [r, g, b] = context.getImageData(0, 0, 1, 1).data;
   return [r, g, b].map((value) => (value / 255).toFixed(3)).join(", ");
