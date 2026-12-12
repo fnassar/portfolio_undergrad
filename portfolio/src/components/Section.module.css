@@ -1,6 +1,8 @@
 /* Layered so a section's own `className` always overrides it, whatever order the CSS loads in. */
 @layer section-base {
+  /* Every section fills at least one screen. */
   .section {
+    min-height: 100svh;
     width: var(--content-width);
     margin-inline: auto;
     padding-block: var(--space-3xl) 0;
