@@ -25,3 +25,20 @@
 .side:last-child {
   margin-left: auto;
 }
+
+/* Too narrow for one row: English, then Arabic under it on the right; the rule is dropped. */
+@container (max-width: 30rem) {
+  .heading {
+    display: grid;
+    row-gap: var(--space-3xs);
+  }
+
+  .rule {
+    display: none;
+  }
+
+  .side:last-child {
+    justify-self: end;
+    margin-left: 0;
+  }
+}

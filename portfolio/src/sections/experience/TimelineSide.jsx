@@ -1,4 +1,4 @@
-import Spin from "../../animations/Spin.jsx";
+import Turn from "../../animations/Turn.jsx";
 import ExternalLink from "../../components/ExternalLink.jsx";
 import ShapeMark from "../../components/ShapeMark.jsx";
 import TagList from "../../components/TagList.jsx";
@@ -9,13 +9,13 @@ import styles from "./TimelineItem.module.css";
 
 // One language's column of a timeline entry, with its own spine and marker on its starting edge:
 // the left for English, the right for Arabic.
-export default function TimelineSide({ item, lang, open, onToggle }) {
+export default function TimelineSide({ item, lang, open, onToggle, hovered }) {
   const detailsId = `${item.id}-${lang}-details`;
   return (
     <div lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className={styles.side}>
-      <Spin className={styles.mark}>
+      <Turn className={styles.mark} active={hovered}>
         <ShapeMark {...typeMarkers[item.type]} />
-      </Spin>
+      </Turn>
       <p className={styles.meta}>
         <span className={styles.period} dir="ltr">
           {item.period}

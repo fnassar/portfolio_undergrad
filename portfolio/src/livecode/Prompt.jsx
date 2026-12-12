@@ -4,11 +4,13 @@ import { ui } from "../i18n/ui.js";
 import { runCommand } from "./commands.js";
 import styles from "./Prompt.module.css";
 
+const hint = ui("live.hint");
+
 // A one-line command prompt. It only runs the whitelisted commands in commands.js. "/" focuses it.
 // `edit()` calls `onEdit` to open the code editor.
 export default function Prompt({ onEdit }) {
   const inputRef = useRef(null);
-  const [result, setResult] = useState({ message: ui("live.hint") });
+  const [result, setResult] = useState(null);
 
   useEffect(() => {
     const onKey = (event) => {
@@ -39,10 +41,13 @@ export default function Prompt({ onEdit }) {
           &gt;
         </span>
         <Bi text={ui("live.prompt")} className="visually-hidden" />
+        {/* A blinking block while the prompt is empty and not focused, so it reads as a live input. */}
+        <span aria-hidden="true" className={styles.blink} />
         <input
           ref={inputRef}
           className={styles.input}
           name="command"
+          placeholder={`${hint.en} · ${hint.ar}`}
           translate="no"
           spellCheck={false}
           autoComplete="off"
@@ -52,8 +57,8 @@ export default function Prompt({ onEdit }) {
           onFocus={() => import("./Editor.jsx")}
         />
       </label>
-      <output aria-live="polite" className={result.error ? styles.error : styles.result}>
-        <Bi text={result.message} />
+      <output aria-live="polite" className={result?.error ? styles.error : styles.result}>
+        {result ? <Bi text={result.message} /> : null}
       </output>
     </form>
   );

@@ -28,6 +28,37 @@
   font: inherit;
 }
 
+.input::placeholder {
+  color: var(--fg-muted);
+  opacity: 1;
+}
+
+.blink {
+  display: none;
+  width: 0.6ch;
+  height: 1.1em;
+  align-self: center;
+  background: var(--accent);
+  animation: blink 1s steps(1) infinite;
+}
+
+/* Shown only while the prompt is empty and unfocused; once focused, the real caret takes over. */
+.label:has(.input:placeholder-shown):not(:focus-within) .blink {
+  display: inline-block;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blink {
+    animation: none;
+  }
+}
+
 .input:focus-visible {
   outline: none;
 }

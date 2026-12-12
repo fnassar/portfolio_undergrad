@@ -74,14 +74,15 @@ English and Arabic are shown together everywhere, as equals, like a bilingual ed
 ## Geometry
 
 - Square = code, triangle = art. `<ShapeMark shape="square|triangle" filled double />` draws them, as small accent marks only (tabs, the project index, the experience timeline). `double` adds a smaller copy inside.
-- `categoryShape` in `data/projects.js` maps a project category to its shape. `typeMarkers` in `data/experience.js` maps an experience type to its marker (square or triangle, single or double). Timeline markers are outlines that turn slowly (`animations/Spin.jsx`) and fill only while their job is hovered or focused.
+- `categoryShape` in `data/projects.js` maps a project category to its shape. `typeMarkers` in `data/experience.js` maps an experience type to its marker (square or triangle, single or double). Shape marks turn once when pointed at, or when their row, folder or job is (`animations/Turn.jsx`); timeline markers also fill while their job is hovered or focused.
 
 ## Sections
 
 - **Order:** hero, About, Projects, Experience, Contact (the nav and the prompt's commands follow it).
 - **About:** fits one screen. The lead is a statement lit word by word on scroll (`animations/ScrollWords.jsx`), English and Arabic side by side; the other paragraphs are `//` comments in an `about.js` frame.
 - **Projects:** desktop with a mouse (64em+, `useMediaQuery`) gets `ProjectRing`: English and Arabic titles on mirrored drums (`animations/TitleRing.jsx`) that make one full turn over the section's scroll, with `./code/` and `./art/` labels between the groups. Phones, tablets and touch get `ProjectIndex`: an `ls`-style list whose folders collapse and whose rows open on tap (or hover, or keyboard focus). Scrolling is always native, never captured. Pointing at or focusing a project feeds its image into the Hydra background (`useProjectFeed`, `livecode/projectPatch.js`).
-- **Experience:** mirrored columns, each language with its own spine on its starting edge and its own "Show details" button (both open the same entry).
+- **Experience:** 52em and up: mirrored columns, each language with its own spine on its starting edge and its own "Show details" button (both open the same entry). Narrower: one card per job with English and Arabic paired line by line (`TimelineCompact`).
+- **Nav:** highlights the section crossing the middle of the screen (`useActiveSection`, `aria-current="location"`).
 - **Contact:** a full screen.
 - No decorative background art besides the Hydra background below.
 

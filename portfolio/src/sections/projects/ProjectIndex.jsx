@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Turn from "../../animations/Turn.jsx";
 import Bi from "../../components/Bi.jsx";
 import ShapeMark from "../../components/ShapeMark.jsx";
 import { categoryShape, projectsByCategory } from "../../data/projects.js";
@@ -14,6 +15,7 @@ const categories = ["code", "art"];
 export default function ProjectIndex() {
   const feed = useProjectFeed();
   const [openId, setOpenId] = useState(null);
+  const [hoveredFolder, setHoveredFolder] = useState(null);
   return (
     <div className={styles.index}>
       <p className={styles.command} aria-hidden="true" translate="no">
@@ -21,9 +23,17 @@ export default function ProjectIndex() {
       </p>
       {categories.map((category) => (
         <details key={category} className={styles.folderBlock} open>
-          <summary className={styles.folder}>
-            <ShapeMark shape={categoryShape[category]} filled />
-            <span className={styles.path} translate="no">./{category}/</span>
+          <summary
+            className={styles.folder}
+            onPointerEnter={() => setHoveredFolder(category)}
+            onPointerLeave={() => setHoveredFolder(null)}
+          >
+            <Turn className={styles.mark} active={hoveredFolder === category}>
+              <ShapeMark shape={categoryShape[category]} filled />
+            </Turn>
+            <span className={styles.path} translate="no">
+              ./{category}/
+            </span>
             <Bi text={ui(`projects.tabs.${category}`)} />
             <span className={styles.count}>{projectsByCategory[category].length}</span>
           </summary>

@@ -33,7 +33,9 @@
   display: grid;
   align-self: end;
   /* A soft halo of the page color keeps the names readable over the code and visuals. */
-  text-shadow: 0 0 1.25rem var(--bg), 0 0 0.5rem var(--bg);
+  text-shadow:
+    0 0 1.25rem var(--bg),
+    0 0 0.5rem var(--bg);
   grid-template-columns: 1fr 1fr;
   align-items: end;
   column-gap: var(--space-xl);

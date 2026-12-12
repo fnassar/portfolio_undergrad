@@ -25,7 +25,12 @@ export default function Hero({ code, onEdit }) {
             <p lang="en" className={`${styles.tagline} ${styles.en}`} data-settle="3">
               {tagline.en}
             </p>
-            <p lang="ar" dir="rtl" className={`${styles.tagline} ${styles.ar}`} data-settle="4">
+            <p
+              lang="ar"
+              dir="rtl"
+              className={`${styles.tagline} ${styles.ar}`}
+              data-settle="4"
+            >
               {tagline.ar}
             </p>
             <h1 className={styles.name}>

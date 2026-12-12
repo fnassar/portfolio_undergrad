@@ -6,6 +6,8 @@
   /* Seen from its own starting edge (left for English, right for Arabic), so titles that come
      forward grow inward instead of past the edge. */
   perspective-origin: 0 50%;
+  /* Room on the far side for titles that grow as they come forward. */
+  padding-right: var(--space-2xl);
   mask-image: linear-gradient(transparent, black 30%, black 70%, transparent);
 }
 
@@ -75,4 +77,21 @@
 
 .viewport[data-lang="ar"] {
   perspective-origin: 100% 50%;
+  padding-right: 0;
+  padding-left: var(--space-2xl);
+}
+
+/* A title's shape turns once while the title is pointed at or focused. */
+.title svg {
+  transition: rotate 0.9s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.title:is(:hover, :focus-visible) svg {
+  rotate: 1turn;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title svg {
+    transition: none;
+  }
 }

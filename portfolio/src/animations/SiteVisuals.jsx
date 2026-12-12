@@ -4,8 +4,8 @@ import styles from "./SiteVisuals.module.css";
 
 // Hydra behind the whole site. `--rise` follows the scroll in screen heights: faint at the very top,
 // full strength once the hero names have settled, then down to a reading level under the sections.
-// READING keeps muted and accent text above 4.5:1 over the brightest visuals.
-const READING = 0.5;
+// Under the sections the visuals stay quiet behind the text (and well inside text contrast).
+const READING = 0.42;
 
 function rise(screens, reduce) {
   if (reduce) return screens < 1 ? 1 - (1 - READING) * screens : READING;

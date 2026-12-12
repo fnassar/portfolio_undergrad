@@ -76,16 +76,17 @@ button {
   touch-action: manipulation;
 }
 
+/* Appears just under the nav when tabbed to, so it never covers the nav itself. */
 .skip-link {
   position: fixed;
-  inset-block-start: var(--space-2xs);
+  inset-block-start: calc(var(--nav-height) + var(--space-2xs));
   inset-inline-start: var(--space-2xs);
   z-index: 30;
   padding: var(--space-2xs) var(--space-s);
   border-radius: var(--radius);
   background: var(--accent);
   color: var(--bg);
-  translate: 0 -200%;
+  translate: 0 calc(-100% - var(--nav-height) - var(--space-s));
 }
 
 .skip-link:focus-visible {

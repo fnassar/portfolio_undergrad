@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { email, profiles, resumeUrl } from "../data/socials.js";
+import useActiveSection from "../hooks/useActiveSection.js";
 import { ui } from "../i18n/ui.js";
 import Bi from "./Bi.jsx";
 import ExternalLink from "./ExternalLink.jsx";
@@ -14,6 +15,7 @@ const iconLinks = [
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
+  const current = useActiveSection(sectionIds);
 
   return (
     <nav className={styles.nav} data-open={open}>
@@ -35,7 +37,11 @@ export default function Nav() {
         <ul className={styles.links}>
           {sectionIds.map((id) => (
             <li key={id}>
-              <a href={`#${id}`} onClick={() => setOpen(false)}>
+              <a
+                href={`#${id}`}
+                aria-current={id === current ? "location" : undefined}
+                onClick={() => setOpen(false)}
+              >
                 <Bi text={ui(`nav.${id}`)} />
               </a>
             </li>

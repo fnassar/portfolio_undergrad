@@ -55,6 +55,15 @@
   color: var(--fg);
 }
 
+/* The section you are reading. */
+.links a[aria-current="location"] {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 0.125rem;
+  text-underline-offset: 0.45em;
+}
+
 .socials {
   gap: var(--space-s);
 }

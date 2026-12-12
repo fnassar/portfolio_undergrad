@@ -6,9 +6,10 @@ import { ui } from "../../i18n/ui.js";
 import styles from "./ProjectCard.module.css";
 
 // One project, compact enough to sit in a pinned screen: image, both titles, both summaries, a link.
+// Pointing at or focusing anything in it feeds its image into the background.
 export default function ProjectCard({ project, feed }) {
   return (
-    <article className={styles.card}>
+    <article className={styles.card} {...feed}>
       <img className={styles.image} src={project.image} alt="" />
       <p className={styles.kind}>
         <ShapeMark shape={categoryShape[project.category]} filled />
@@ -29,11 +30,8 @@ export default function ProjectCard({ project, feed }) {
       <a
         className={styles.open}
         href={projectHash(project.id)}
-        {...feed}
-        onPointerEnter={(event) => {
-          feed.onPointerEnter(event);
-          project.loadWriteup?.();
-        }}
+        onPointerEnter={project.loadWriteup}
+        onFocus={project.loadWriteup}
       >
         <Bi text={ui("projects.open")} />
       </a>

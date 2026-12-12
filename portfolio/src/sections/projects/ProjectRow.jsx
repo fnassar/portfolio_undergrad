@@ -1,3 +1,5 @@
+import { useState } from "react";
+import Turn from "../../animations/Turn.jsx";
 import Bi from "../../components/Bi.jsx";
 import ShapeMark from "../../components/ShapeMark.jsx";
 import TagList from "../../components/TagList.jsx";
@@ -12,9 +14,22 @@ import styles from "./ProjectIndex.module.css";
 export default function ProjectRow({ project, number, feed, open, onToggle }) {
   const previewId = `preview-${project.id}`;
   const label = ui(open ? "projects.less" : "projects.more");
+  const [hovered, setHovered] = useState(false);
 
   return (
-    <li className={styles.item} data-open={open} {...feed}>
+    <li
+      className={styles.item}
+      data-open={open}
+      {...feed}
+      onPointerEnter={(event) => {
+        feed.onPointerEnter(event);
+        setHovered(true);
+      }}
+      onPointerLeave={(event) => {
+        feed.onPointerLeave(event);
+        setHovered(false);
+      }}
+    >
       <button
         type="button"
         className={styles.row}
@@ -26,7 +41,9 @@ export default function ProjectRow({ project, number, feed, open, onToggle }) {
         }}
       >
         <span className={styles.number}>{String(number).padStart(2, "0")}</span>
-        <ShapeMark shape={categoryShape[project.category]} />
+        <Turn className={styles.mark} active={hovered}>
+          <ShapeMark shape={categoryShape[project.category]} />
+        </Turn>
         <span lang="en" className={styles.title}>
           {project.title.en}
         </span>

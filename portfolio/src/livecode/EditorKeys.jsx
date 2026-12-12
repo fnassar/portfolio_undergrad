@@ -4,15 +4,11 @@ import { editorKeys, hydraLinks } from "./editorRun.js";
 import styles from "./Editor.module.css";
 
 // The keys panel: its toggle sits in the editor's header and the panel drops down over the code, so the
-// code keeps its full height. It lists Hydra's keys, then links to Hydra's own references.
-// Starts folded on small and touch screens, where it would cover most of the code.
-const startOpen = () =>
-  !window.matchMedia("(max-width: 40em), (pointer: coarse)").matches;
-
+// code keeps its full height. It starts closed so the code is fully visible. It lists Hydra's keys, then links to Hydra's own references.
 export default function EditorKeys() {
   const refs = ui("editor.refs");
   return (
-    <details className={styles.corner} open={startOpen()}>
+    <details className={styles.corner}>
       <summary className={styles.summary}>
         <Bi text={ui("editor.panel")} />
       </summary>
