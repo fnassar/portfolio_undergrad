@@ -92,7 +92,7 @@ export function editorState(doc, onChange, attributes) {
       theme,
       syntaxHighlighting(highlight),
       EditorView.lineWrapping,
-      EditorView.contentAttributes.of(attributes),
+      EditorView.contentAttributes.of({ translate: "no", ...attributes }),
       EditorView.updateListener.of((update) => {
         if (update.docChanged) onChange.current(update.state.doc.toString());
       }),

@@ -42,6 +42,8 @@ export default function Prompt({ onEdit }) {
         <input
           ref={inputRef}
           className={styles.input}
+          name="command"
+          translate="no"
           spellCheck={false}
           autoComplete="off"
           autoCapitalize="off"

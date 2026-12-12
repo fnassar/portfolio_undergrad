@@ -1,5 +1,5 @@
 .viewport {
-  --ring-radius: 11rem;
+  --ring-radius: 15rem;
   height: 100%;
   overflow: hidden;
   perspective: 90rem;
@@ -28,13 +28,16 @@
 }
 
 .title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4em;
   width: 100%;
   padding: var(--space-3xs) 0;
   border: 0;
   background: none;
   color: var(--fg-muted);
   font-family: var(--font-display);
-  font-size: var(--step-2);
+  font-size: var(--step-1);
   font-weight: 600;
   line-height: 1.2;
   text-align: start;
@@ -43,6 +46,26 @@
   transition:
     color 0.3s,
     opacity 0.3s;
+}
+
+/* At most two lines, so neighbors on the drum never overlap. */
+.text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* A group label between the code and art titles. */
+.folder {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding-block: var(--space-2xs);
+  border-block: 1px solid var(--line);
+  font-family: var(--font-code);
+  font-size: var(--step-0);
+  color: var(--accent);
 }
 
 .face[data-active="true"] .title {

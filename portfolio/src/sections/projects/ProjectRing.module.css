@@ -1,5 +1,5 @@
 .track {
-  min-height: calc(var(--count) * 35svh);
+  min-height: calc(var(--count) * 28svh);
 }
 
 .pinned {

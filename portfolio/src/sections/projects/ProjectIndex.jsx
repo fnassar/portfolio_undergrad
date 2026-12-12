@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Bi from "../../components/Bi.jsx";
 import ShapeMark from "../../components/ShapeMark.jsx";
 import { categoryShape, projectsByCategory } from "../../data/projects.js";
@@ -9,18 +10,20 @@ import ProjectRow from "./ProjectRow.jsx";
 const categories = ["code", "art"];
 
 // The projects as the output of `ls`: one folder per category, each folding open and shut.
+// Opening a project closes whichever was open, in either folder.
 export default function ProjectIndex() {
   const feed = useProjectFeed();
+  const [openId, setOpenId] = useState(null);
   return (
     <div className={styles.index}>
-      <p className={styles.command} aria-hidden="true">
+      <p className={styles.command} aria-hidden="true" translate="no">
         <span className={styles.prompt}>~/projects $</span> ls ./code ./art
       </p>
       {categories.map((category) => (
         <details key={category} className={styles.folderBlock} open>
           <summary className={styles.folder}>
             <ShapeMark shape={categoryShape[category]} filled />
-            <span className={styles.path}>./{category}/</span>
+            <span className={styles.path} translate="no">./{category}/</span>
             <Bi text={ui(`projects.tabs.${category}`)} />
             <span className={styles.count}>{projectsByCategory[category].length}</span>
           </summary>
@@ -31,6 +34,8 @@ export default function ProjectIndex() {
                 project={project}
                 number={index + 1}
                 feed={feed(project)}
+                open={openId === project.id}
+                onToggle={() => setOpenId(openId === project.id ? null : project.id)}
               />
             ))}
           </ol>

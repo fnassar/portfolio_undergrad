@@ -6,7 +6,7 @@ import { ui } from "../../i18n/ui.js";
 import styles from "./ProjectCard.module.css";
 
 // One project, compact enough to sit in a pinned screen: image, both titles, both summaries, a link.
-export default function ProjectCard({ project, feed, showArabicTitle = true }) {
+export default function ProjectCard({ project, feed }) {
   return (
     <article className={styles.card}>
       <img className={styles.image} src={project.image} alt="" />
@@ -16,11 +16,9 @@ export default function ProjectCard({ project, feed, showArabicTitle = true }) {
       </p>
       <h3 className={styles.title}>
         <span lang="en">{project.title.en}</span>
-        {showArabicTitle ? (
-          <span lang="ar" dir="rtl">
-            {project.title.ar}
-          </span>
-        ) : null}
+        <span lang="ar" dir="rtl">
+          {project.title.ar}
+        </span>
       </h3>
       <p lang="en" className={styles.summary}>
         {project.summary.en}

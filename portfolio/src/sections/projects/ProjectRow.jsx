@@ -1,4 +1,3 @@
-import { useState } from "react";
 import Bi from "../../components/Bi.jsx";
 import ShapeMark from "../../components/ShapeMark.jsx";
 import TagList from "../../components/TagList.jsx";
@@ -8,10 +7,9 @@ import { ui } from "../../i18n/ui.js";
 import styles from "./ProjectIndex.module.css";
 
 // One line of `ls`. Tapping (or clicking) it opens a preview under it with a link to the write-up;
-// tapping again closes it. With a mouse it also previews while pointed at. Its image feeds the
+// tapping again closes it. The list keeps only one row open (`open`, `onToggle`). With a mouse it also previews while pointed at. Its image feeds the
 // background meanwhile.
-export default function ProjectRow({ project, number, feed }) {
-  const [open, setOpen] = useState(false);
+export default function ProjectRow({ project, number, feed, open, onToggle }) {
   const previewId = `preview-${project.id}`;
   const label = ui(open ? "projects.less" : "projects.more");
 
@@ -23,7 +21,7 @@ export default function ProjectRow({ project, number, feed }) {
         aria-expanded={open}
         aria-controls={previewId}
         onClick={() => {
-          setOpen(!open);
+          onToggle();
           project.loadWriteup?.();
         }}
       >

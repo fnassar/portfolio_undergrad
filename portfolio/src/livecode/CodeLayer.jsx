@@ -9,7 +9,7 @@ export default function CodeLayer({ code }) {
   const lines = code.slice(0, count).split("\n");
 
   return (
-    <pre className={styles.code} aria-hidden="true">
+    <pre className={styles.code} aria-hidden="true" translate="no">
       {lines.map((line, index) => (
         <span key={index} className={styles.line}>
           <CodeLine text={line} />
