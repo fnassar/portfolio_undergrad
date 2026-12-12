@@ -37,6 +37,8 @@ export default function Hero({ code, onEdit }) {
               </span>
             </h1>
           </div>
+        </div>
+        <div className={styles.promptBar}>
           <Prompt onEdit={onEdit} />
         </div>
       </ScrollSettle>

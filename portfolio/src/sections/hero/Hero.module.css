@@ -3,9 +3,12 @@
   height: 200svh;
 }
 
+/* The names in the content column, then the prompt across the full width of the screen. */
 .stage {
   position: sticky;
   top: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
   height: 100svh;
   overflow: hidden;
 }
@@ -13,13 +16,15 @@
 .content {
   position: relative;
   display: grid;
-  grid-template-rows: 1fr auto;
-  row-gap: var(--space-l);
   width: var(--content-width);
-  height: 100%;
   margin-inline: auto;
-  padding-block: var(--nav-height) var(--space-s);
+  padding-block: var(--nav-height) var(--space-l);
   container-type: inline-size;
+}
+
+.promptBar {
+  position: relative;
+  padding: 0 var(--gutter) var(--space-s);
 }
 
 .spread {
